@@ -5,7 +5,7 @@ export const SITE_URL = configuredUrl || fallbackUrl;
 
 export const SITE = {
   name: "LinkVault",
-  title: "LinkVault — Your internet, beautifully filed",
+  title: "LinkVault — Everything Worth Saving",
   description:
     "A private, ridiculously fast home for every link, note and rabbit hole worth keeping.",
   tagline: "Save the web. Keep the good part.",
