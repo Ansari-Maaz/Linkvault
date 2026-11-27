@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinkVault library</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;background:#F7F6F2;font-family:'Geist',system-ui,sans-serif;color:#16181D}
+a{color:inherit;text-decoration:none}
+.nv{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;font-size:14px;color:#4A4E57}
+.nv:hover{background:#EDEBE4}.nv.on{background:#E7F0EC;color:#0B6B55;font-weight:600}
+.card{background:#fff;border:1px solid #E4E1D7;border-radius:16px}
+.mono{font-family:'Geist Mono',monospace}
+.fav{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;flex:none}
+.tag{font-size:12px;padding:3px 8px;border-radius:999px;background:#EEF3F0;color:#0B6B55;font-weight:500}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid #DDDAD0;background:#fff;font:inherit;font-size:13px;font-weight:500;cursor:pointer;color:#4A4E57}
+.chip:hover{border-color:#16181D}
+input.s{height:42px;flex:1 1 260px;border:1px solid #DDDAD0;border-radius:11px;padding:0 14px;font:inherit;font-size:14px;background:#fff;box-sizing:border-box}
+input.s:focus{outline:2px solid #0B6B55;outline-offset:1px}
+.ib{height:36px;border:0;background:transparent;font:inherit;font-size:13px;color:#4A4E57;cursor:pointer;border-radius:8px;padding:0 8px}
+.ib:hover{background:#EDEBE4}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:980px">
+  <aside style="flex:0 0 240px;background:#FBFAF7;border-right:1px solid #E4E1D7;padding:20px 14px;display:flex;flex-direction:column;gap:2px">
+    <div style="font-weight:700;font-size:17px;padding:4px 10px 20px">LinkVault</div>
+    <a class="nv" href="Dashboard.dc.html">Overview</a><a class="nv on" href="Library.dc.html">All links</a><a class="nv" href="Library.dc.html">Pinned</a><a class="nv" href="Library.dc.html">Favorites</a><a class="nv" href="Analytics.dc.html">Insights</a>
+  </aside>
+  <main style="flex:1 1 640px;min-width:0;padding:28px 40px">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      <input class="s" type="search" placeholder="Search title, domain, URL or description" aria-label="Search links" value="{{q}}" onInput="{{onQ}}">
+      <button class="chip" onClick="{{toggleView}}" style="height:42px">{{viewLabel}}</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button class="chip" onClick="{{c.pick}}" style="background:{{c.bg}};color:{{c.fg}};border-color:{{c.bd}}">{{c.label}}</button></sc-for>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px"><h1 style="margin:0;font-size:28px;letter-spacing:-0.03em;font-weight:600">All links</h1><span class="mono" style="font-size:13px;color:#6B6F78">{{count}} shown</span></div>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding:56px;text-align:center;color:#4A4E57">No links match. Try clearing a filter.</div></sc-if>
+    <div style="display:grid;grid-template-columns:{{cols}};gap:14px">
+      <sc-for list="{{items}}" as="i" hint-placeholder-count="6">
+        <article class="card" style="padding:16px;display:flex;gap:14px;align-items:flex-start">
+          <div class="fav" style="background:{{i.c}}">{{i.l}}</div>
+          <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">{{i.t}}</div><div class="mono" style="font-size:12px;color:#6B6F78;margin:2px 0 8px">{{i.d}}</div><p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#4A4E57">{{i.desc}}</p><span class="tag">{{i.f}}</span></div>
+          <button class="ib" onClick="{{i.fav}}" aria-label="Toggle favorite" style="color:{{i.favColor}}">{{i.favMark}}</button>
+        </article>
+      </sc-for>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  state = { q: '', folder: 'All', onlyFav: false, grid: true, favs: { 1: true } };
+  data = [
+    {id:1,l:'L',c:'#5E6AD2',t:'The Linear Method',d:'linear.app',f:'Design references',desc:'How Linear approaches product development and craft.'},
+    {id:2,l:'V',c:'#16181D',t:'Geist typeface specimen',d:'vercel.com',f:'Design references',desc:'Type specimen and usage notes for the Geist family.'},
+    {id:3,l:'M',c:'#D9921E',t:'View Transition API',d:'developer.mozilla.org',f:'Dev tools',desc:'Animate between DOM states with native browser support.'},
+    {id:4,l:'S',c:'#635BFF',t:'Designing API docs people read',d:'stripe.com',f:'Reading list',desc:'Principles behind clear, scannable API documentation.'},
+    {id:5,l:'T',c:'#0B6B55',t:'File-based routing',d:'tanstack.com',f:'Dev tools',desc:'Route trees generated from the file system.'},
+    {id:6,l:'N',c:'#7A5C2E',t:'Notes on interface density',d:'nngroup.com',f:'Reading list',desc:'When dense layouts help and when they hurt.'}
+  ];
+  renderVals() {
+    const s = this.state, q = s.q.toLowerCase();
+    const list = this.data.filter(i => (s.folder === 'All' || i.f === s.folder) && (!s.onlyFav || s.favs[i.id]) && (!q || (i.t + i.d + i.desc).toLowerCase().includes(q)));
+    const mk = (label, on, fn) => ({ label, pick: fn, bg: on ? '#16181D' : '#fff', fg: on ? '#fff' : '#4A4E57', bd: on ? '#16181D' : '#DDDAD0' });
+    const chips = ['All','Design references','Reading list','Dev tools'].map(f => mk(f, s.folder === f && !s.onlyFav, () => this.setState({ folder: f, onlyFav: false })));
+    chips.push(mk('Favorites', s.onlyFav, () => this.setState({ onlyFav: !s.onlyFav })));
+    return {
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+      chips, count: list.length, empty: list.length === 0,
+      cols: s.grid ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
+      viewLabel: s.grid ? 'Grid view' : 'List view',
+      toggleView: () => this.setState({ grid: !s.grid }),
+      items: list.map(i => ({ ...i, favMark: s.favs[i.id] ? '★' : '☆', favColor: s.favs[i.id] ? '#D9921E' : '#6B6F78', fav: () => this.setState({ favs: { ...s.favs, [i.id]: !s.favs[i.id] } }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

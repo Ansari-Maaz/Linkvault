@@ -1,0 +1,397 @@
+/* Generated from src/lib/design-presets.ts — palette + type overrides. */
+
+/* Core palette surfaces, derived neutrals, and semantic tokens. */
+html[data-palette] {
+  --background: var(--p-bg);
+  --foreground: var(--p-fg);
+  --card: var(--p-card);
+  --card-foreground: var(--p-fg);
+  --popover: var(--p-card);
+  --popover-foreground: var(--p-fg);
+  --primary: var(--p-primary);
+  --primary-foreground: var(--p-primary-fg);
+  --secondary: color-mix(in oklab, var(--p-fg) 6%, var(--p-bg));
+  --secondary-foreground: var(--p-fg);
+  --muted: color-mix(in oklab, var(--p-fg) 5%, var(--p-bg));
+  --muted-foreground: color-mix(in oklab, var(--p-fg) 68%, var(--p-bg));
+  --accent: color-mix(in oklab, var(--p-primary) 12%, var(--p-bg));
+  --accent-foreground: var(--p-fg);
+  --border: color-mix(in oklab, var(--p-fg) 13%, var(--p-bg));
+  --input: color-mix(in oklab, var(--p-fg) 16%, var(--p-bg));
+  --ring: var(--p-primary);
+  --forest: var(--p-forest);
+  --forest-foreground: var(--p-forest-fg);
+  --aurora-1: var(--p-a1);
+  --aurora-2: var(--p-a2);
+  --aurora-3: var(--p-a3);
+  --aurora-4: var(--p-a4);
+  --chart-1: var(--p-primary);
+  --chart-2: var(--p-a3);
+  --chart-3: var(--p-a2);
+  --chart-4: var(--p-a1);
+  --chart-5: var(--p-a4);
+  --sidebar: color-mix(in oklab, var(--p-primary) 3%, var(--p-bg));
+  --sidebar-foreground: var(--p-fg);
+  --sidebar-primary: var(--p-primary);
+  --sidebar-primary-foreground: var(--p-primary-fg);
+  --sidebar-accent: color-mix(in oklab, var(--p-primary) 10%, var(--p-bg));
+  --sidebar-accent-foreground: var(--p-fg);
+  --sidebar-border: color-mix(in oklab, var(--p-fg) 12%, var(--p-bg));
+  --sidebar-ring: var(--p-primary);
+  --lv-shadow-card:
+    0 1px 0 oklch(1 0 0 / 70%) inset,
+    0 18px 44px -30px color-mix(in oklab, var(--p-forest) 30%, transparent);
+  --lv-shadow-lift:
+    0 1px 0 oklch(1 0 0 / 60%) inset,
+    0 36px 80px -36px color-mix(in oklab, var(--p-forest) 26%, transparent);
+  --lv-shadow-ember: 0 14px 38px -16px color-mix(in oklab, var(--p-primary) 55%, transparent);
+}
+
+html.dark[data-palette] {
+  --secondary: color-mix(in oklab, var(--p-fg) 9%, var(--p-bg));
+  --muted: color-mix(in oklab, var(--p-fg) 8%, var(--p-bg));
+  --muted-foreground: color-mix(in oklab, var(--p-fg) 68%, var(--p-bg));
+  --accent: color-mix(in oklab, var(--p-primary) 16%, var(--p-bg));
+  --border: color-mix(in oklab, var(--p-fg) 18%, var(--p-bg));
+  --input: color-mix(in oklab, var(--p-fg) 20%, var(--p-bg));
+  --sidebar: color-mix(in oklab, var(--p-primary) 5%, var(--p-bg));
+  --sidebar-accent: color-mix(in oklab, var(--p-primary) 14%, var(--p-bg));
+  --sidebar-border: color-mix(in oklab, var(--p-fg) 16%, var(--p-bg));
+  --lv-shadow-card: 0 1px 0 oklch(1 0 0 / 5%) inset, 0 18px 44px -30px oklch(0 0 0 / 70%);
+  --lv-shadow-lift: 0 1px 0 oklch(1 0 0 / 7%) inset, 0 36px 80px -36px oklch(0 0 0 / 80%);
+}
+
+html[data-palette="lumen"] {
+  --p-bg: #faf9fe;
+  --p-fg: #1b1725;
+  --p-card: #ffffff;
+  --p-primary: #6d3be8;
+  --p-primary-fg: #ffffff;
+  --p-a1: #8b5cf6;
+  --p-a2: #5b8def;
+  --p-a3: #5eead4;
+  --p-a4: #e879f9;
+  --p-forest: #151020;
+  --p-forest-fg: #f7f5ff;
+}
+
+html.dark[data-palette="lumen"] {
+  --p-bg: #0d0b16;
+  --p-fg: #f1eef9;
+  --p-card: #191624;
+  --p-primary: #a78bfa;
+  --p-primary-fg: #17102b;
+  --p-a1: #8b5cf6;
+  --p-a2: #60a5fa;
+  --p-a3: #5eead4;
+  --p-a4: #f0abfc;
+  --p-forest: #0a0812;
+  --p-forest-fg: #f5f2ff;
+}
+
+html[data-palette="ember"] {
+  --p-bg: #f8f3eb;
+  --p-fg: #241a14;
+  --p-card: #fffcf7;
+  --p-primary: #b84722;
+  --p-primary-fg: #fff8f3;
+  --p-a1: #e07a45;
+  --p-a2: #d9a441;
+  --p-a3: #7c9a6d;
+  --p-a4: #b0463a;
+  --p-forest: #2a1b14;
+  --p-forest-fg: #fbf4ec;
+}
+
+html.dark[data-palette="ember"] {
+  --p-bg: #17110e;
+  --p-fg: #f6ede5;
+  --p-card: #211a15;
+  --p-primary: #ff8a5b;
+  --p-primary-fg: #2a130b;
+  --p-a1: #ff8a5b;
+  --p-a2: #f2b45c;
+  --p-a3: #a3c293;
+  --p-a4: #e06a5a;
+  --p-forest: #100b08;
+  --p-forest-fg: #fbf4ec;
+}
+
+html[data-palette="tidal"] {
+  --p-bg: #f0f8f7;
+  --p-fg: #10201f;
+  --p-card: #ffffff;
+  --p-primary: #0e7c7b;
+  --p-primary-fg: #f2fffe;
+  --p-a1: #2aa7a0;
+  --p-a2: #4fb3d9;
+  --p-a3: #7ed9c3;
+  --p-a4: #2d6e8f;
+  --p-forest: #08201f;
+  --p-forest-fg: #ecfffc;
+}
+
+html.dark[data-palette="tidal"] {
+  --p-bg: #071717;
+  --p-fg: #e6f7f5;
+  --p-card: #0e2222;
+  --p-primary: #4fd1c5;
+  --p-primary-fg: #04201d;
+  --p-a1: #2dd4bf;
+  --p-a2: #38bdf8;
+  --p-a3: #86efac;
+  --p-a4: #22d3ee;
+  --p-forest: #04100f;
+  --p-forest-fg: #ecfffc;
+}
+
+html[data-palette="sakura"] {
+  --p-bg: #fdf4f7;
+  --p-fg: #25141b;
+  --p-card: #ffffff;
+  --p-primary: #c0416c;
+  --p-primary-fg: #fff7fa;
+  --p-a1: #e96a93;
+  --p-a2: #d98bb8;
+  --p-a3: #f2b8a2;
+  --p-a4: #9d5c8f;
+  --p-forest: #2a1420;
+  --p-forest-fg: #fff5f9;
+}
+
+html.dark[data-palette="sakura"] {
+  --p-bg: #190f15;
+  --p-fg: #f9ecf2;
+  --p-card: #24151d;
+  --p-primary: #ff8fb1;
+  --p-primary-fg: #2a0a17;
+  --p-a1: #ff8fb1;
+  --p-a2: #f0a6c8;
+  --p-a3: #ffc2a8;
+  --p-a4: #c084b8;
+  --p-forest: #11080e;
+  --p-forest-fg: #fff5f9;
+}
+
+html[data-palette="citrus"] {
+  --p-bg: #f8f8ec;
+  --p-fg: #1f2110;
+  --p-card: #fffff6;
+  --p-primary: #55701c;
+  --p-primary-fg: #fbfff0;
+  --p-a1: #84a83a;
+  --p-a2: #e0a32e;
+  --p-a3: #c6e36a;
+  --p-a4: #e06a3a;
+  --p-forest: #1b2410;
+  --p-forest-fg: #faffef;
+}
+
+html.dark[data-palette="citrus"] {
+  --p-bg: #111408;
+  --p-fg: #f2f7df;
+  --p-card: #1a1f0f;
+  --p-primary: #c6e36a;
+  --p-primary-fg: #1a2205;
+  --p-a1: #a3e635;
+  --p-a2: #fbbf24;
+  --p-a3: #d9f99d;
+  --p-a4: #fb923c;
+  --p-forest: #0a0d04;
+  --p-forest-fg: #faffef;
+}
+
+html[data-palette="cobalt"] {
+  --p-bg: #f3f6fc;
+  --p-fg: #111a2e;
+  --p-card: #ffffff;
+  --p-primary: #2c4fd6;
+  --p-primary-fg: #f5f8ff;
+  --p-a1: #4f7df3;
+  --p-a2: #22a7e0;
+  --p-a3: #7dd3fc;
+  --p-a4: #8b5cf6;
+  --p-forest: #0d1730;
+  --p-forest-fg: #f2f6ff;
+}
+
+html.dark[data-palette="cobalt"] {
+  --p-bg: #080e1b;
+  --p-fg: #e8eefa;
+  --p-card: #101a2c;
+  --p-primary: #7da2ff;
+  --p-primary-fg: #08122a;
+  --p-a1: #60a5fa;
+  --p-a2: #22d3ee;
+  --p-a3: #a5b4fc;
+  --p-a4: #818cf8;
+  --p-forest: #050a14;
+  --p-forest-fg: #f2f6ff;
+}
+
+html[data-palette="verdant"] {
+  --p-bg: #f3f7f0;
+  --p-fg: #162015;
+  --p-card: #ffffff;
+  --p-primary: #2f7a4d;
+  --p-primary-fg: #f4fff8;
+  --p-a1: #4c9a6a;
+  --p-a2: #8fbf6a;
+  --p-a3: #b7d9a0;
+  --p-a4: #2e8b7a;
+  --p-forest: #102018;
+  --p-forest-fg: #f2fff7;
+}
+
+html.dark[data-palette="verdant"] {
+  --p-bg: #0a130e;
+  --p-fg: #e6f2e9;
+  --p-card: #122019;
+  --p-primary: #7ee2a8;
+  --p-primary-fg: #062015;
+  --p-a1: #4ade80;
+  --p-a2: #a3e635;
+  --p-a3: #86efac;
+  --p-a4: #2dd4bf;
+  --p-forest: #050c08;
+  --p-forest-fg: #f2fff7;
+}
+
+html[data-palette="graphite"] {
+  --p-bg: #f4f4f3;
+  --p-fg: #171717;
+  --p-card: #ffffff;
+  --p-primary: #262626;
+  --p-primary-fg: #fbfbfb;
+  --p-a1: #525252;
+  --p-a2: #737373;
+  --p-a3: #a3a3a3;
+  --p-a4: #404040;
+  --p-forest: #141414;
+  --p-forest-fg: #fafafa;
+}
+
+html.dark[data-palette="graphite"] {
+  --p-bg: #0e0e0e;
+  --p-fg: #f2f2f2;
+  --p-card: #1a1a1a;
+  --p-primary: #e5e5e5;
+  --p-primary-fg: #141414;
+  --p-a1: #a3a3a3;
+  --p-a2: #737373;
+  --p-a3: #d4d4d4;
+  --p-a4: #525252;
+  --p-forest: #080808;
+  --p-forest-fg: #fafafa;
+}
+
+html[data-palette="noir"] {
+  --p-bg: #faf6ec;
+  --p-fg: #201a0e;
+  --p-card: #fffcf4;
+  --p-primary: #8a6a1f;
+  --p-primary-fg: #fff9e8;
+  --p-a1: #b8912f;
+  --p-a2: #d6b45c;
+  --p-a3: #8c7a4a;
+  --p-a4: #c9a227;
+  --p-forest: #191307;
+  --p-forest-fg: #fcf7e8;
+}
+
+html.dark[data-palette="noir"] {
+  --p-bg: #0c0a06;
+  --p-fg: #f6efdc;
+  --p-card: #17130b;
+  --p-primary: #e8c77a;
+  --p-primary-fg: #1d1607;
+  --p-a1: #e8c77a;
+  --p-a2: #c9a227;
+  --p-a3: #f5e6b8;
+  --p-a4: #a67c2e;
+  --p-forest: #070503;
+  --p-forest-fg: #fcf7e8;
+}
+
+html[data-palette="cielo"] {
+  --p-bg: #f2f8fd;
+  --p-fg: #14212e;
+  --p-card: #ffffff;
+  --p-primary: #2e6fae;
+  --p-primary-fg: #f5faff;
+  --p-a1: #6bb6e8;
+  --p-a2: #f3b49b;
+  --p-a3: #a7d8f5;
+  --p-a4: #f7c8b8;
+  --p-forest: #102436;
+  --p-forest-fg: #f3faff;
+}
+
+html.dark[data-palette="cielo"] {
+  --p-bg: #09141d;
+  --p-fg: #e9f4fb;
+  --p-card: #101f2b;
+  --p-primary: #8ecdf5;
+  --p-primary-fg: #06202e;
+  --p-a1: #7dd3fc;
+  --p-a2: #fdba74;
+  --p-a3: #bae6fd;
+  --p-a4: #fed7aa;
+  --p-forest: #050d13;
+  --p-forest-fg: #f3faff;
+}
+
+/* Type systems. Lumen is the base :root stack. */
+html[data-font="editorial"] {
+  --lv-font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --lv-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --lv-font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+html[data-font="neo"] {
+  --lv-font-display: "Space Grotesk", "Geist", ui-sans-serif, sans-serif;
+  --lv-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --lv-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html[data-font="fraunces"] {
+  --lv-font-display: "Fraunces", Georgia, serif;
+  --lv-font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --lv-font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+html[data-font="syne"] {
+  --lv-font-display: "Syne", "Geist", ui-sans-serif, sans-serif;
+  --lv-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --lv-font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+html[data-font="playfair"] {
+  --lv-font-display: "Playfair Display", Georgia, serif;
+  --lv-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --lv-font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+html[data-font="outfit"] {
+  --lv-font-display: "Outfit", "Geist", ui-sans-serif, sans-serif;
+  --lv-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --lv-font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+html[data-font="archivo"] {
+  --lv-font-display: "Archivo", "Geist", ui-sans-serif, sans-serif;
+  --lv-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --lv-font-mono: "Roboto Mono", ui-monospace, monospace;
+}
+
+html[data-font="unbounded"] {
+  --lv-font-display: "Unbounded", "Geist", ui-sans-serif, sans-serif;
+  --lv-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --lv-font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+html[data-font="mono"] {
+  --lv-font-display: "Space Mono", ui-monospace, monospace;
+  --lv-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --lv-font-mono: "Space Mono", ui-monospace, monospace;
+}

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "LinkVault",
+  "version": "0.1.0",
+  "description": "Save the current page or a link to your LinkVault.",
+  "permissions": ["contextMenus", "activeTab"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Save to LinkVault", "default_icon": "icon.png" },
+  "icons": { "128": "icon.png" }
+}

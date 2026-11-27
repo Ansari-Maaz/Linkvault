@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinkVault sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;background:#F7F6F2;font-family:'Geist',system-ui,sans-serif;color:#16181D}
+a{color:#0B6B55;text-decoration:none}a:hover{text-decoration:underline}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+input{width:100%;box-sizing:border-box;height:48px;border:1px solid #DDDAD0;border-radius:12px;padding:0 14px;font:inherit;font-size:15px;background:#fff;color:#16181D}
+input:focus{outline:2px solid #0B6B55;outline-offset:1px;border-color:#0B6B55}
+.sub{width:100%;height:48px;border:0;border-radius:12px;background:#0B6B55;color:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.sub:hover{background:#095845}
+.tab{flex:1;height:40px;border:0;border-radius:9px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:#4A4E57}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:860px">
+  <div style="flex:1 1 520px;display:flex;align-items:center;justify-content:center;padding:48px 24px">
+    <form style="width:100%;max-width:400px" onSubmit="{{submit}}">
+      <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-bottom:48px">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0B6B55"/><path d="M10 7h7v17l-3.5-2.7L10 24z" fill="#fff"/><path d="M15 11h7v13l-3.5-2.7L15 24z" fill="#fff" opacity=".55"/></svg>LinkVault</div>
+      <h1 style="font-size:36px;letter-spacing:-0.03em;margin:0 0 8px;font-weight:600">{{heading}}</h1>
+      <p style="margin:0 0 28px;color:#4A4E57;font-size:15px">{{sub}}</p>
+      <div style="display:flex;background:#EDEBE4;border-radius:12px;padding:4px;margin-bottom:24px">
+        <button type="button" class="tab" onClick="{{toIn}}" style="background:{{inBg}}">Sign in</button>
+        <button type="button" class="tab" onClick="{{toUp}}" style="background:{{upBg}}">Create account</button>
+      </div>
+      <div style="margin-bottom:16px"><label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div style="margin-bottom:8px"><label for="pw">Password</label>
+        <div style="position:relative"><input id="pw" type="{{pwType}}" autocomplete="current-password" style="padding-right:64px">
+        <button type="button" onClick="{{toggle}}" aria-label="Show or hide password" style="position:absolute;right:6px;top:6px;height:36px;padding:0 10px;border:0;background:transparent;font:inherit;font-size:13px;color:#0B6B55;font-weight:600;cursor:pointer">{{showLabel}}</button></div></div>
+      <div style="text-align:right;margin-bottom:24px;font-size:14px"><a href="#forgot">Forgot password?</a></div>
+      <button class="sub" type="submit">{{cta}}</button>
+      <p role="status" style="min-height:20px;margin:16px 0 0;font-size:14px;color:#B42318">{{msg}}</p>
+    </form>
+  </div>
+  <aside style="flex:1 1 480px;background:#16181D;color:#F7F6F2;display:flex;flex-direction:column;justify-content:center;padding:64px">
+    <div style="font-size:40px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;max-width:420px">Save it once. Find it in a second.</div>
+    <div style="margin-top:40px;max-width:420px;background:#1F2228;border:1px solid #2C3038;border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center">
+      <div style="width:36px;height:36px;border-radius:10px;background:#5E6AD2;display:grid;place-items:center;font-weight:700">L</div>
+      <div><div style="font-weight:600;font-size:15px">The Linear Method</div><div style="font-family:'Geist Mono',monospace;font-size:12px;color:#9DA1AB">linear.app · Design references</div></div>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  state = { mode: 'in', show: false, msg: '' };
+  renderVals() {
+    const up = this.state.mode === 'up';
+    return {
+      heading: up ? 'Create your vault' : 'Welcome back',
+      sub: up ? 'Start saving links in under a minute.' : 'Sign in to open your library.',
+      cta: up ? 'Create account' : 'Sign in',
+      inBg: up ? 'transparent' : '#fff', upBg: up ? '#fff' : 'transparent',
+      pwType: this.state.show ? 'text' : 'password',
+      showLabel: this.state.show ? 'Hide' : 'Show',
+      msg: this.state.msg,
+      toIn: () => this.setState({ mode: 'in', msg: '' }),
+      toUp: () => this.setState({ mode: 'up', msg: '' }),
+      toggle: () => this.setState({ show: !this.state.show }),
+      submit: (e) => { e.preventDefault(); this.setState({ msg: 'Mockup only: wire this form to the existing auth handler.' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

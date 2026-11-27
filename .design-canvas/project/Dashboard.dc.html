@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinkVault overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;background:#F7F6F2;font-family:'Geist',system-ui,sans-serif;color:#16181D}
+a{color:inherit;text-decoration:none}
+.nv{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;font-size:14px;color:#4A4E57}
+.nv:hover{background:#EDEBE4}
+.nv.on{background:#E7F0EC;color:#0B6B55;font-weight:600}
+.card{background:#fff;border:1px solid #E4E1D7;border-radius:16px}
+.mono{font-family:'Geist Mono',monospace}
+.cap{font-size:12px;color:#6B6F78;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+.fav{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;flex:none}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEECE5}
+.row:last-child{border-bottom:0}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:980px">
+  <aside style="flex:0 0 240px;background:#FBFAF7;border-right:1px solid #E4E1D7;padding:20px 14px;display:flex;flex-direction:column;gap:2px">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:4px 10px 20px"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0B6B55"/><path d="M10 7h7v17l-3.5-2.7L10 24z" fill="#fff"/><path d="M15 11h7v13l-3.5-2.7L15 24z" fill="#fff" opacity=".55"/></svg>LinkVault</div>
+    <a class="nv on" href="Dashboard.dc.html">Overview</a>
+    <a class="nv" href="Library.dc.html">All links</a>
+    <a class="nv" href="Library.dc.html">Pinned</a>
+    <a class="nv" href="Library.dc.html">Favorites</a>
+    <a class="nv" href="Library.dc.html">Recent</a>
+    <a class="nv" href="Analytics.dc.html">Insights</a>
+    <div class="cap" style="padding:20px 12px 6px">Folders</div>
+    <sc-for list="{{folders}}" as="f" hint-placeholder-count="3"><a class="nv" href="Library.dc.html"><span style="width:10px;height:10px;border-radius:3px;background:{{f.c}}"></span>{{f.name}}<span class="mono" style="margin-left:auto;font-size:12px;color:#6B6F78">{{f.n}}</span></a></sc-for>
+    <div style="flex:1"></div>
+    <a class="nv" href="#tags">Tags</a><a class="nv" href="#trash">Trash</a><a class="nv" href="#settings">Settings</a>
+  </aside>
+  <main style="flex:1 1 640px;min-width:0;padding:28px 40px">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:32px">
+      <div style="flex:1 1 280px;height:42px;border:1px solid #DDDAD0;background:#fff;border-radius:11px;display:flex;align-items:center;padding:0 14px;color:#6B6F78;font-size:14px">Search your library <span class="mono" style="margin-left:auto;font-size:12px;border:1px solid #DDDAD0;border-radius:6px;padding:2px 7px">⌘K</span></div>
+      <a href="Library.dc.html" style="height:42px;padding:0 18px;border-radius:11px;background:#0B6B55;color:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center">+ Add link</a>
+    </div>
+    <h1 style="font-size:34px;letter-spacing:-0.03em;margin:0 0 4px;font-weight:600">Good afternoon</h1>
+    <p style="margin:0 0 28px;color:#4A4E57">Here is what is in your vault.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="4"><div class="card" style="padding:20px"><div class="cap">{{s.l}}</div><div style="font-size:36px;font-weight:600;letter-spacing:-0.03em;margin-top:8px">{{s.v}}</div></div></sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px">
+      <section class="card" style="padding:20px 22px" aria-labelledby="ra"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><h2 id="ra" style="margin:0;font-size:16px;font-weight:600">Recently added</h2><a href="Library.dc.html" style="font-size:13px;color:#0B6B55;font-weight:600">View all</a></div>
+        <sc-for list="{{recent}}" as="r" hint-placeholder-count="5"><div class="row"><div class="fav" style="background:{{r.c}}">{{r.l}}</div><div style="flex:1;min-width:0"><div style="font-weight:500;font-size:14px">{{r.t}}</div><div class="mono" style="font-size:12px;color:#6B6F78">{{r.d}}</div></div><span style="font-size:12px;color:#6B6F78">{{r.when}}</span></div></sc-for>
+      </section>
+      <section class="card" style="padding:20px 22px" aria-labelledby="qa"><h2 id="qa" style="margin:0 0 14px;font-size:16px;font-weight:600">Pick up where you left off</h2>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{queue}}" as="q" hint-placeholder-count="3"><a href="Library.dc.html" style="display:flex;justify-content:space-between;align-items:center;padding:14px;border:1px solid #E4E1D7;border-radius:12px;font-size:14px;font-weight:500">{{q.l}}<span class="mono" style="color:#0B6B55">{{q.n}}</span></a></sc-for>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      folders: [{name:'Design references',c:'#0B6B55',n:14},{name:'Reading list',c:'#D9921E',n:9},{name:'Dev tools',c:'#5E6AD2',n:21}],
+      stats: [{l:'Saved links',v:'44'},{l:'Folders',v:'3'},{l:'Pinned',v:'5'},{l:'Unread',v:'12'}],
+      recent: [
+        {l:'L',c:'#5E6AD2',t:'The Linear Method',d:'linear.app',when:'2h ago'},
+        {l:'M',c:'#D9921E',t:'View Transition API',d:'developer.mozilla.org',when:'Yesterday'},
+        {l:'S',c:'#635BFF',t:'Designing API docs people read',d:'stripe.com',when:'Yesterday'},
+        {l:'T',c:'#0B6B55',t:'File-based routing',d:'tanstack.com',when:'3 days ago'},
+        {l:'V',c:'#16181D',t:'Geist typeface specimen',d:'vercel.com',when:'5 days ago'}
+      ],
+      queue: [{l:'Unread',n:'12'},{l:'Currently reading',n:'3'},{l:'Inbox to sort',n:'7'}]
+    };
+  }
+}
+</script>
+</body>
+</html>
