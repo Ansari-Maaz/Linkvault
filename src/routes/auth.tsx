@@ -493,6 +493,7 @@ function AuthPage() {
   const [sentTo, setSentTo] = useState<SentTo | null>(null);
   const verifiedToast = useRef(false);
   const callbackError = useRef<string | null>(null);
+  const googleAuthInProgress = useRef(false);
 
   const finish = useCallback(() => {
     if (next === "/") {
@@ -533,7 +534,9 @@ function AuthPage() {
       : "That link is invalid or has expired. Request a new one.";
     callbackError.current = message;
     setFormError(message);
-    if (query.get("mode") !== "forgot") setMode("signin");
+    if (query.get("mode") !== "forgot") {
+      setMode(query.get("mode") === "signup" ? "signup" : "signin");
+    }
 
     const clean = new URL(window.location.href);
     clean.hash = "";
@@ -541,6 +544,20 @@ function AuthPage() {
     clean.searchParams.delete("error_code");
     clean.searchParams.delete("error_description");
     window.history.replaceState(null, "", `${clean.pathname}${clean.search}`);
+  }, []);
+
+  useEffect(() => {
+    const resetStaleGoogleState = (event: PageTransitionEvent) => {
+      if (!event.persisted || !googleAuthInProgress.current) return;
+
+      // OAuth can restore this page from the back/forward cache with its old
+      // React state. Reload so the session and callback URL are read afresh.
+      googleAuthInProgress.current = false;
+      window.location.reload();
+    };
+
+    window.addEventListener("pageshow", resetStaleGoogleState);
+    return () => window.removeEventListener("pageshow", resetStaleGoogleState);
   }, []);
 
   function update(field: keyof AuthForm, value: string) {
@@ -731,15 +748,22 @@ function AuthPage() {
 
   async function handleGoogle() {
     if (busy) return;
+    googleAuthInProgress.current = true;
     setBusy("google");
     setFormError(null);
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: authRedirectUrl("/auth", { next }) },
+        options: {
+          redirectTo: authRedirectUrl("/auth", {
+            next,
+            mode: mode === "signup" ? "signup" : undefined,
+          }),
+        },
       });
       if (error) throw error;
     } catch (error) {
+      googleAuthInProgress.current = false;
       setFormError(authErrorMessage(error));
       setBusy(null);
     }

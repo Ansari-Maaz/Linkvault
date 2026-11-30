@@ -29,11 +29,12 @@ export function safeNextPath(value: unknown): string {
 
 export function authRedirectUrl(
   path: "/auth" | "/reset-password",
-  options: { next?: string; verified?: boolean } = {},
+  options: { next?: string; verified?: boolean; mode?: "signup" } = {},
 ) {
   const url = new URL(path, window.location.origin);
   const next = safeNextPath(options.next);
   if (options.verified) url.searchParams.set("verified", "1");
+  if (options.mode) url.searchParams.set("mode", options.mode);
   if (next !== "/") url.searchParams.set("redirect", next);
   return url.toString();
 }
