@@ -211,6 +211,8 @@ src/
   lib/                   Vault queries, sharing, files, PDF export, and server functions
   routes/
     index.tsx             Public landing page
+    privacy.tsx           Public privacy policy
+    terms.tsx              Public terms of service
     _authenticated/      Dashboard, items, folders, tags, insights, profile, settings, trash
       dashboard.tsx       Authenticated dashboard (/dashboard)
     auth.tsx             Sign-in, sign-up, and password recovery request

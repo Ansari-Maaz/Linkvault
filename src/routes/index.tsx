@@ -1812,12 +1812,12 @@ function Landing() {
               &copy; {new Date().getFullYear()} LinkVault · made with light
             </p>
             <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              <a href="#features" className="transition-colors hover:text-foreground">
+              <Link to="/privacy" className="transition-colors hover:text-foreground">
                 Privacy
-              </a>
-              <a href="#features" className="transition-colors hover:text-foreground">
+              </Link>
+              <Link to="/terms" className="transition-colors hover:text-foreground">
                 Terms
-              </a>
+              </Link>
               <a
                 href="#top"
                 className="inline-flex items-center gap-1 transition-colors hover:text-foreground"

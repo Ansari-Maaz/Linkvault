@@ -12,10 +12,16 @@ describe("App routing", () => {
 
     const landingMatches = router.matchRoutes("/");
     const dashboardMatches = router.matchRoutes("/dashboard");
+    const privacyMatches = router.matchRoutes("/privacy");
+    const termsMatches = router.matchRoutes("/terms");
 
     expect(landingMatches.at(-1)?.routeId).toBe("/");
     expect(dashboardMatches.at(-1)?.routeId).toBe("/_authenticated/dashboard");
     expect(dashboardMatches.some((match) => match.routeId === "/_authenticated")).toBe(true);
+    expect(privacyMatches.at(-1)?.routeId).toBe("/privacy");
+    expect(termsMatches.at(-1)?.routeId).toBe("/terms");
+    expect(privacyMatches.some((match) => match.routeId === "/_authenticated")).toBe(false);
+    expect(termsMatches.some((match) => match.routeId === "/_authenticated")).toBe(false);
   });
 
   it("keeps profile and folder share links on their own routes", () => {
