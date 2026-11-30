@@ -1,4 +1,4 @@
-project_id = "kdwgicgwonjbobzjrxpj"
+project_id = "kdwgigcwonjbobzjrxpj"
 
 [auth]
 site_url = "env(SITE_URL)"
