@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/brand/Logo";
 
-export const LEGAL_CONTACT_EMAIL = "ansarimaaz749@gmail.com";
+export const LEGAL_CONTACT_EMAIL = "linkvault.support@gmail.com";
 const LAST_UPDATED = "November 30, 2026";
 
 export function LegalPage({
