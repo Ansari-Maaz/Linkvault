@@ -1,6 +1,15 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import {
   Check,
   ChevronDown,
   Download,
@@ -39,6 +48,9 @@ import { PALETTES, getPalette } from "@/lib/design-presets";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useViewMode } from "@/components/items/ItemsView";
+import { deleteMyAccount } from "@/lib/account.functions";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
@@ -165,6 +177,29 @@ function Page() {
   const invalidate = useInvalidateVault();
   const [view, setView] = useViewMode();
   const [exportingPdf, setExportingPdf] = useState(false);
+  const [deleteAccountOpen, setDeleteAccountOpen] = useState(false);
+  const [deleteAccountConfirmation, setDeleteAccountConfirmation] = useState("");
+  const [deletingAccount, setDeletingAccount] = useState(false);
+
+  async function permanentlyDeleteAccount() {
+    if (deletingAccount || deleteAccountConfirmation !== "DELETE") return;
+    setDeletingAccount(true);
+
+    try {
+      await deleteMyAccount();
+      await supabase.auth.signOut({ scope: "local" });
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith("lv-")) localStorage.removeItem(key);
+      }
+      toast.success("Your account and LinkVault data have been deleted.");
+      window.location.replace("/auth");
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Couldn't delete your account. Try again.",
+      );
+      setDeletingAccount(false);
+    }
+  }
 
   async function exportAs(fmt: "json" | "csv" | "md" | "pdf") {
     const { data: items } = await supabase
@@ -443,7 +478,64 @@ function Page() {
             </Button>
           </div>
         </Section>
+
+        <Section title="Delete account" kicker="Permanent">
+          <p className="mb-4 max-w-xl text-sm leading-6 text-muted-foreground">
+            Permanently remove your LinkVault account, saved items, folders, tags, profile, shared
+            links, activity, preferences, and uploaded files. You can use the same Google account
+            later to start with a fresh vault. This cannot be undone.
+          </p>
+          <Button variant="destructive" onClick={() => setDeleteAccountOpen(true)}>
+            <Trash2 /> Delete account
+          </Button>
+        </Section>
       </div>
+
+      <AlertDialog
+        open={deleteAccountOpen}
+        onOpenChange={(open) => {
+          if (deletingAccount) return;
+          setDeleteAccountOpen(open);
+          if (!open) setDeleteAccountConfirmation("");
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete your LinkVault account?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This permanently deletes your account and all of its data, including files and active
+              share links. You will be signed out. If you sign in with this Google account again,
+              LinkVault will create a new empty account.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="space-y-2">
+            <Label htmlFor="delete-account-confirmation">
+              Type <span className="font-mono font-semibold text-foreground">DELETE</span> to
+              confirm
+            </Label>
+            <Input
+              id="delete-account-confirmation"
+              autoComplete="off"
+              autoCapitalize="characters"
+              value={deleteAccountConfirmation}
+              onChange={(event) => setDeleteAccountConfirmation(event.target.value)}
+              disabled={deletingAccount}
+              placeholder="DELETE"
+            />
+          </div>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deletingAccount}>Cancel</AlertDialogCancel>
+            <Button
+              variant="destructive"
+              onClick={permanentlyDeleteAccount}
+              disabled={deletingAccount || deleteAccountConfirmation !== "DELETE"}
+            >
+              {deletingAccount ? <Loader2 className="animate-spin" /> : <Trash2 />}
+              {deletingAccount ? "Deleting account…" : "Delete my account"}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }
