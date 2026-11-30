@@ -153,7 +153,7 @@ The app uses Supabase’s Google provider directly. It does not use an external 
 3. Add this authorized redirect URI (replace the project ref only if yours differs):
 
    ```text
-   https://ofhgrakknfrnvfebdknt.supabase.co/auth/v1/callback
+   https://kdwgicgwonjbobzjrxpj.supabase.co/auth/v1/callback
    ```
 
 4. In **Supabase → Authentication → Providers → Google**, enable the provider and paste the **Client ID** and **Client Secret**. Save.
