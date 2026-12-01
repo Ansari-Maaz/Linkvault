@@ -35,8 +35,10 @@ import {
   isValidEmail,
   normalizeEmail,
   passwordProblem,
+  PASSWORD_MIN_LENGTH,
   safeNextPath,
 } from "@/lib/auth";
+import { absoluteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
@@ -54,14 +56,31 @@ export const Route = createFileRoute("/auth")({
     if (search.verified === "1") params.verified = "1";
     return params;
   },
-  head: () => ({
-    meta: [
-      { title: "Sign in — LinkVault" },
-      { name: "description", content: "Sign in or create your private LinkVault." },
-      { property: "og:title", content: "Sign in — LinkVault" },
-      { property: "og:description", content: "Your private vault for everything worth saving." },
-    ],
-  }),
+  head: ({ match }) => {
+    const mode = match.search.mode;
+    const title =
+      mode === "signup"
+        ? "Create account — LinkVault"
+        : mode === "forgot"
+          ? "Reset password — LinkVault"
+          : "Sign in — LinkVault";
+    const description =
+      mode === "signup"
+        ? "Create your private LinkVault account."
+        : mode === "forgot"
+          ? "Reset your LinkVault password."
+          : "Sign in or create your private LinkVault.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:url", content: absoluteUrl("/auth") },
+      ],
+      links: [{ rel: "canonical", href: absoluteUrl("/auth") }],
+    };
+  },
   component: AuthPage,
 });
 
@@ -521,6 +540,15 @@ function AuthPage() {
   }, [search.mode]);
 
   useEffect(() => {
+    document.title =
+      mode === "signup"
+        ? "Create account — LinkVault"
+        : mode === "forgot"
+          ? "Reset password — LinkVault"
+          : "Sign in — LinkVault";
+  }, [mode]);
+
+  useEffect(() => {
     if (callbackError.current) return;
 
     const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
@@ -956,7 +984,9 @@ function AuthPage() {
                           name="password"
                           autoComplete={mode === "signin" ? "current-password" : "new-password"}
                           placeholder={
-                            mode === "signin" ? "Your password" : "At least 8 characters"
+                            mode === "signin"
+                              ? "Your password"
+                              : `At least ${PASSWORD_MIN_LENGTH} characters`
                           }
                           value={form.password}
                           onChange={(event) => update("password", event.target.value)}
@@ -966,7 +996,8 @@ function AuthPage() {
                             <PasswordStrength password={form.password} />
                           ) : (
                             <p className="text-[10px] leading-5 text-muted-foreground">
-                              At least 8 characters, including a letter and a number.
+                              At least {PASSWORD_MIN_LENGTH} characters, including a letter and a
+                              number.
                             </p>
                           ))}
                       </div>

@@ -10,6 +10,7 @@ import { Logo, LogoMark } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { authErrorMessage, passwordProblem, PASSWORD_MIN_LENGTH } from "@/lib/auth";
+import { absoluteUrl } from "@/lib/site";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/reset-password")({
@@ -19,7 +20,9 @@ export const Route = createFileRoute("/reset-password")({
       { name: "description", content: "Choose a new password for your LinkVault account." },
       { property: "og:title", content: "Reset password — LinkVault" },
       { property: "og:description", content: "Choose a new password for your LinkVault account." },
+      { property: "og:url", content: absoluteUrl("/reset-password") },
     ],
+    links: [{ rel: "canonical", href: absoluteUrl("/reset-password") }],
   }),
   component: ResetPasswordPage,
 });
@@ -148,7 +151,7 @@ function ResetPasswordPage() {
                     id="new-password"
                     name="new-password"
                     autoComplete="new-password"
-                    placeholder="At least 8 characters"
+                    placeholder={`At least ${PASSWORD_MIN_LENGTH} characters`}
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                   />

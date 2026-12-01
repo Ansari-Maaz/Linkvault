@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, LegalSection } from "@/components/legal/LegalPage";
+import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -9,7 +10,9 @@ export const Route = createFileRoute("/terms")({
         name: "description",
         content: "Terms for using LinkVault to save and organize links, notes, and files.",
       },
+      { property: "og:url", content: absoluteUrl("/terms") },
     ],
+    links: [{ rel: "canonical", href: absoluteUrl("/terms") }],
   }),
   component: TermsPage,
 });

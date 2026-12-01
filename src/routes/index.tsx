@@ -47,7 +47,7 @@ import {
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/hooks/use-theme";
-import { SITE } from "@/lib/site";
+import { absoluteUrl, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -59,6 +59,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: SITE.title },
       { property: "og:description", content: SITE.tagline },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: absoluteUrl("/") },
       { property: "og:image", content: SITE.image },
       { property: "og:image:alt", content: SITE.imageAlt },
       { name: "twitter:card", content: "summary_large_image" },
@@ -66,6 +67,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: SITE.tagline },
       { name: "twitter:image", content: SITE.image },
     ],
+    links: [{ rel: "canonical", href: absoluteUrl("/") }],
   }),
   component: Landing,
 });
@@ -392,7 +394,6 @@ function SectionHead({
 const navLinks = [
   ["#features", "Features"],
   ["#how", "How it works"],
-  ["#love", "Loved by"],
 ];
 
 const marqueeWords = [
@@ -474,33 +475,6 @@ const previewRows = [
   },
 ];
 
-const testimonials = [
-  {
-    quote:
-      "I used to keep forty tabs open for later. Now everything lives in one place and I actually find it.",
-    name: "Amara M.",
-    role: "Product designer",
-    initials: "AM",
-    tone: "from-aurora-1 to-aurora-4",
-  },
-  {
-    quote:
-      "The command palette ruined every other bookmarking app for me. It is just faster than my own memory.",
-    name: "Jonas R.",
-    role: "Staff engineer",
-    initials: "JR",
-    tone: "from-aurora-2 to-aurora-3",
-  },
-  {
-    quote:
-      "It feels less like a tool and more like a quiet room for the good parts of the internet.",
-    name: "Priya N.",
-    role: "Writer & researcher",
-    initials: "PN",
-    tone: "from-aurora-4 to-aurora-1",
-  },
-];
-
 const footerColumns = [
   {
     title: "Product",
@@ -514,12 +488,43 @@ const footerColumns = [
   {
     title: "Explore",
     links: [
-      ["Loved by", "#love"],
-      ["Changelog", "#features"],
-      ["Roadmap", "#how"],
+      ["Privacy", "/privacy"],
+      ["Terms", "/terms"],
+      ["Back to top", "#top"],
     ],
   },
 ];
+
+function FooterNavLink({ href, label }: { href: string; label: string }) {
+  const className = "text-sm text-muted-foreground transition-colors hover:text-primary";
+
+  if (href === "/auth") {
+    return (
+      <Link to="/auth" className={className}>
+        {label}
+      </Link>
+    );
+  }
+  if (href === "/privacy") {
+    return (
+      <Link to="/privacy" className={className}>
+        {label}
+      </Link>
+    );
+  }
+  if (href === "/terms") {
+    return (
+      <Link to="/terms" className={className}>
+        {label}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} className={className}>
+      {label}
+    </a>
+  );
+}
 
 /* --------------------------------------------------------------------------
  * Hero product preview
@@ -1654,64 +1659,6 @@ function Landing() {
       {/* ---------------------------------------------------------- manifesto */}
       <Manifesto />
 
-      {/* -------------------------------------------------------------- love */}
-      <section
-        id="love"
-        className="relative scroll-mt-28 border-y border-border/60 bg-card/20 py-24 sm:py-32"
-      >
-        <div className="mx-auto max-w-6xl px-5">
-          <SectionHead
-            eyebrow="Loved by the terminally curious"
-            title={
-              <>
-                People with <span className="text-gradient-violet">too many tabs</span>, finally at
-                peace.
-              </>
-            }
-          />
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
-            {testimonials.map((t, i) => (
-              <Reveal key={t.name} delay={i * 0.08}>
-                <motion.figure
-                  whileHover={{ y: -5 }}
-                  transition={SPRING}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/60 bg-card/50 p-6 shadow-card"
-                >
-                  <div
-                    aria-hidden
-                    className="absolute -right-10 -top-10 size-32 rounded-full bg-primary/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100 md:opacity-0"
-                  />
-                  <div className="flex gap-0.5 text-gold" aria-label="5 out of 5">
-                    {[0, 1, 2, 3, 4].map((s) => (
-                      <Star key={s} className="size-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <blockquote className="mt-4 flex-1 font-display text-[1.08rem] font-medium leading-relaxed tracking-tight">
-                    &ldquo;{t.quote}&rdquo;
-                  </blockquote>
-                  <figcaption className="mt-6 flex items-center gap-3 border-t border-border/60 pt-4">
-                    <span
-                      className={cn(
-                        "grid size-9 place-items-center rounded-full bg-gradient-to-br font-mono text-[10px] font-bold text-white",
-                        t.tone,
-                      )}
-                    >
-                      {t.initials}
-                    </span>
-                    <span>
-                      <span className="block text-xs font-semibold">{t.name}</span>
-                      <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
-                        {t.role}
-                      </span>
-                    </span>
-                  </figcaption>
-                </motion.figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* --------------------------------------------------------------- cta */}
       <section className="px-4 py-24 sm:px-5">
         <Reveal>
@@ -1785,21 +1732,7 @@ function Landing() {
                 <ul className="mt-4 space-y-2.5">
                   {column.links.map(([label, href]) => (
                     <li key={label}>
-                      {href === "/auth" ? (
-                        <Link
-                          to="/auth"
-                          className="text-sm text-muted-foreground transition-colors hover:text-primary"
-                        >
-                          {label}
-                        </Link>
-                      ) : (
-                        <a
-                          href={href}
-                          className="text-sm text-muted-foreground transition-colors hover:text-primary"
-                        >
-                          {label}
-                        </a>
-                      )}
+                      <FooterNavLink href={href} label={label} />
                     </li>
                   ))}
                 </ul>

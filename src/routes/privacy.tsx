@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, LegalSection } from "@/components/legal/LegalPage";
+import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -9,7 +10,9 @@ export const Route = createFileRoute("/privacy")({
         name: "description",
         content: "How LinkVault collects, uses, stores, and shares information.",
       },
+      { property: "og:url", content: absoluteUrl("/privacy") },
     ],
+    links: [{ rel: "canonical", href: absoluteUrl("/privacy") }],
   }),
   component: PrivacyPage,
 });

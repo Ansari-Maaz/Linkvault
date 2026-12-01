@@ -2,11 +2,15 @@ project_id = "kdwgigcwonjbobzjrxpj"
 
 [auth]
 site_url = "env(SITE_URL)"
-additional_redirect_urls = ["http://localhost:8080"]
+additional_redirect_urls = [
+  "http://localhost:8080",
+  "https://linkvaultstudio.vercel.app",
+  "https://linkvaultstudio.vercel.app/**",
+]
 jwt_expiry = 3600
 enable_signup = true
 enable_confirmations = true
-# NIST 800-63B favors length; the app enforces 8 in the UI, so keep the server floor higher.
+# NIST 800-63B favors length; keep the app and server floor in sync.
 minimum_password_length = 12
 
 [auth.sessions]

@@ -105,7 +105,7 @@ export function authErrorMessage(error: unknown): string {
     return "An account with this email already exists. Sign in instead.";
   }
   if (normalized.includes("password should be at least")) {
-    return "That password is too short. Use at least 8 characters.";
+    return `That password is too short. Use at least ${PASSWORD_MIN_LENGTH} characters.`;
   }
   if (normalized.includes("rate limit") || normalized.includes("only request this after")) {
     return "Too many attempts. Wait a moment, then try again.";
