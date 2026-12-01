@@ -45,30 +45,6 @@ function Page() {
         title={folder?.name ?? "Folder"}
         description={folder?.description ?? undefined}
         icon={Folder}
-        actions={
-          folder && (
-            <div className="flex flex-wrap items-center gap-2">
-              <Button variant="outline" onClick={() => setShare(true)}>
-                <Share2 /> Share
-              </Button>
-              <Button variant="outline" onClick={() => setSub(true)}>
-                <FolderPlus /> Subfolder
-              </Button>
-              <Button
-                variant="outline"
-                onClick={async () => {
-                  await supabase
-                    .from("folders")
-                    .update({ is_pinned: !folder.is_pinned, pin_order: Date.now() % 1e9 })
-                    .eq("id", folder.id);
-                  invalidate();
-                }}
-              >
-                {folder.is_pinned ? <PinOff /> : <Pin />} {folder.is_pinned ? "Unpin" : "Pin"}
-              </Button>
-            </div>
-          )
-        }
       />
       {kids.length > 0 && (
         <div className="mb-5 flex flex-wrap gap-2">
@@ -89,6 +65,37 @@ function Page() {
         hideFilters={["folder"]}
         filter={search}
         onChange={(f) => navigate({ search: f, replace: true })}
+        toolbarActions={
+          folder ? (
+            <>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-9 px-3"
+                onClick={() => setShare(true)}
+              >
+                <Share2 /> Share
+              </Button>
+              <Button variant="outline" size="sm" className="h-9 px-3" onClick={() => setSub(true)}>
+                <FolderPlus /> Subfolder
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-9 px-3"
+                onClick={async () => {
+                  await supabase
+                    .from("folders")
+                    .update({ is_pinned: !folder.is_pinned, pin_order: Date.now() % 1e9 })
+                    .eq("id", folder.id);
+                  invalidate();
+                }}
+              >
+                {folder.is_pinned ? <PinOff /> : <Pin />} {folder.is_pinned ? "Unpin" : "Pin"}
+              </Button>
+            </>
+          ) : undefined
+        }
         empty={{
           icon: <Folder />,
           title: "This folder is empty",

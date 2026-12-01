@@ -962,7 +962,7 @@ export function PageHeader({
               {description && (
                 <motion.p
                   variants={rise}
-                  className="mt-2 max-w-2xl text-balance text-[13px] leading-6 text-muted-foreground sm:text-sm"
+                  className="mt-2 max-w-2xl break-words text-balance text-[13px] leading-6 text-muted-foreground sm:text-sm"
                 >
                   {description}
                 </motion.p>

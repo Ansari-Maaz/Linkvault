@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   CheckSquare,
   LayoutGrid,
@@ -59,12 +59,14 @@ export function ItemsView({
   onChange,
   empty,
   hideFilters = [],
+  toolbarActions,
 }: {
   fixed?: ItemFilter;
   filter: ItemFilter;
   onChange: (f: ItemFilter) => void;
   empty: { icon: React.ReactNode; title: string; body: string };
   hideFilters?: ("kind" | "folder" | "tag" | "range")[];
+  toolbarActions?: ReactNode;
 }) {
   const [view, setView] = useViewMode();
   // Multi-select: `picking` shows checkboxes; `picked` holds selected item ids.
@@ -243,6 +245,9 @@ export function ItemsView({
             </Button>
           )}
         </div>
+        {toolbarActions && (
+          <div className="flex flex-wrap items-center gap-2 sm:justify-end">{toolbarActions}</div>
+        )}
         {filter.domain && (
           <p className="text-sm text-muted-foreground">
             Showing items from <span className="font-medium text-foreground">{filter.domain}</span>
