@@ -1749,7 +1749,7 @@ function Landing() {
           className="pointer-events-none select-none overflow-hidden border-t border-border/40 pb-8 pt-8"
         >
           <p className="text-center font-display text-[clamp(4rem,18vw,15rem)] font-bold leading-none tracking-[-0.05em] text-foreground/[0.035]">
-            LINKVAULT
+            L<span className="inline-block w-[0.03em]" aria-hidden="true" />INKVAULT
           </p>
         </div>
       </footer>
