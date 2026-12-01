@@ -42,6 +42,13 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { fetchMetadata, type PageMetadata } from "@/lib/metadata.functions";
+import {
+  AUTO_METADATA_FIELDS,
+  shouldUseFetchedValue,
+  staleAutoFields,
+  type AutoMetadataField,
+  type MetadataFieldValues,
+} from "@/lib/metadata-fields";
 import { summarizeItem } from "@/lib/ai.functions";
 import { detectKind, domainOf, normalizeUrl, parseHttpUrl } from "@/lib/url";
 import {
@@ -100,16 +107,6 @@ const EMPTY: Form = {
   folder_id: "none",
   tags: "",
 };
-const AUTO_FIELDS = [
-  "title",
-  "description",
-  "image_url",
-  "favicon_url",
-  "site_name",
-  "author",
-  "kind",
-] as const;
-
 export function AddItemProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<Mode>("url");
@@ -210,7 +207,10 @@ function ItemForm({
   onDone: () => void;
 }) {
   const [form, setForm] = useState<Form>({ ...EMPTY, ...initial });
-  const touched = useRef(new Set<string>(editing ? AUTO_FIELDS : []));
+  const touched = useRef(new Set<string>());
+  // Values that came from the page. Editing a field removes it from this set so
+  // a URL change never discards something the user typed themselves.
+  const auto = useRef(new Set<string>(editing ? AUTO_METADATA_FIELDS : []));
   const [fetching, setFetching] = useState(false);
   const [meta, setMeta] = useState<PageMetadata | null>(null);
   const [dup, setDup] = useState<Item | null>(null);
@@ -226,51 +226,102 @@ function ItemForm({
   const summarize = useServerFn(summarizeItem);
   const isMobile = useIsMobile();
   const lastUrl = useRef(editing?.url ?? "");
+  const request = useRef(0);
+  const formRef = useRef(form);
+  formRef.current = form;
   const existingFile: VaultFile | null = parseVaultFile(editing?.content);
   const shownFile = picked
     ? { name: picked.name, size: picked.size, type: picked.type || "application/octet-stream" }
     : existingFile;
 
   const set = (k: keyof Form, v: string | boolean, manual = true) => {
-    if (manual) touched.current.add(k);
+    if (manual) {
+      touched.current.add(k);
+      auto.current.delete(k);
+    }
     setForm((f) => ({ ...f, [k]: v }));
+  };
+
+  const clearAutoFields = () => {
+    const stale = staleAutoFields(auto.current, touched.current);
+    if (!stale.length) return;
+    for (const field of stale) auto.current.delete(field);
+    setForm((f) => {
+      const next = { ...f };
+      for (const field of stale) next[field] = field === "kind" ? "link" : "";
+      return next;
+    });
+  };
+
+  const applyFetched = (m: PageMetadata) => {
+    const fill: Partial<Record<AutoMetadataField, string | null | undefined>> = {
+      title: m.title,
+      description: m.description,
+      image_url: m.image,
+      favicon_url: m.favicon,
+      site_name: m.siteName,
+      author: m.author,
+    };
+    const current = formRef.current as MetadataFieldValues;
+    for (const [field, value] of Object.entries(fill) as [
+      AutoMetadataField,
+      string | null | undefined,
+    ][]) {
+      if (!shouldUseFetchedValue(field, value, current, touched.current)) continue;
+      touched.current.delete(field);
+      auto.current.add(field);
+      setForm((f) => ({ ...f, [field]: value.slice(0, 2000) }));
+    }
   };
 
   useEffect(() => {
     if (mode !== "url") return;
     const raw = form.url.trim();
+    if (raw === lastUrl.current) return;
+
+    // Invalidate any request for the previous address before it can write back.
+    const requestId = ++request.current;
+    lastUrl.current = "";
+    setFetching(false);
+    setMeta(null);
+    setDup(null);
+    setAllowCopy(false);
+    clearAutoFields();
+
     const parsed = parseHttpUrl(raw);
-    if (!parsed || raw === lastUrl.current) return;
+    if (!parsed) return;
+
+    setFetching(true);
+    // Detected type from URL pattern applies immediately.
+    if (!touched.current.has("kind")) {
+      auto.current.add("kind");
+      set("kind", detectKind(raw), false);
+    }
+
     const handle = setTimeout(async () => {
+      if (requestId !== request.current) return;
       lastUrl.current = raw;
-      const norm = normalizeUrl(raw)!;
-      setAllowCopy(false);
-      setDup(await findDuplicate(norm, editing?.id));
-      setFetching(true);
-      setMeta(null);
-      // Detected type from URL pattern applies immediately.
-      if (!touched.current.has("kind")) set("kind", detectKind(raw), false);
+      const norm = normalizeUrl(raw);
+      if (!norm) {
+        setFetching(false);
+        return;
+      }
+      const d = await findDuplicate(norm, editing?.id).catch(() => null);
+      if (requestId !== request.current) return;
+      setDup(d);
       const m = await getMeta({ data: { url: parsed.toString() } }).catch(
         () => ({ ok: false, error: "Could not reach the site" }) as PageMetadata,
       );
+      if (requestId !== request.current) return;
       setFetching(false);
       setMeta(m);
       if (!m.ok) return;
-      // Never overwrite what the user typed.
-      const fill: Partial<Record<keyof Form, string | null | undefined>> = {
-        title: m.title,
-        description: m.description,
-        image_url: m.image,
-        favicon_url: m.favicon,
-        site_name: m.siteName,
-        author: m.author,
-      };
-      for (const [k, v] of Object.entries(fill))
-        if (v && !touched.current.has(k)) set(k as keyof Form, v.slice(0, 2000), false);
+      applyFetched(m);
       if (m.canonicalUrl) {
         const cn = normalizeUrl(m.canonicalUrl);
         if (cn && cn !== norm) {
-          const d2 = await findDuplicate(cn, editing?.id);
+          const d2 = await findDuplicate(cn, editing?.id).catch(() => null);
+          if (requestId !== request.current) return;
           if (d2) setDup(d2);
         }
       }
