@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
     <linearGradient id="ink" x1="14" y1="10" x2="52" y2="55" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#c4b5fd"/>
-      <stop offset="0.55" stop-color="#8b5cf6"/>
-      <stop offset="1" stop-color="#5eead4"/>
+      <stop stop-color="#ffc2a8"/>
+      <stop offset="0.55" stop-color="#ff8a5b"/>
+      <stop offset="1" stop-color="#a3c293"/>
     </linearGradient>
     <linearGradient id="tile" x1="6" y1="2" x2="58" y2="64" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1b1630"/>
-      <stop offset="1" stop-color="#0b0a14"/>
+      <stop stop-color="#2a1f18"/>
+      <stop offset="1" stop-color="#17110e"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#tile)"/>
   <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="url(#ink)" stroke-opacity="0.55" stroke-width="1.5"/>
   <g transform="translate(5 5) scale(1.35)" stroke-linecap="round" stroke-linejoin="round">
     <path d="M20 5.5 33 12.5v15L20 34.5 7 27.5v-15L20 5.5Z" stroke="url(#ink)" stroke-width="2.2" fill="none"/>
-    <path d="M14 15 20 27 26 15" stroke="#ffffff" stroke-width="2.8" fill="none"/>
+    <path d="M14 15 20 27 26 15" stroke="#fff8f3" stroke-width="2.8" fill="none"/>
   </g>
 </svg>
