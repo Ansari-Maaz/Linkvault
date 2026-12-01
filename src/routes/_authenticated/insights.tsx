@@ -196,8 +196,8 @@ function Page() {
           </p>
         </motion.div>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-5">
-          <div className="lg:col-span-3">
+        <div className="grid gap-4 lg:grid-cols-5 [&>*]:min-w-0">
+          <div className="min-w-0 lg:col-span-3">
             <Card
               index={0}
               title="Saved per week"
