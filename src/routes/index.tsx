@@ -244,7 +244,7 @@ function Manifesto() {
   const line = useTransform(scrollYProgress, [0, 1], [0.04, 1]);
 
   return (
-    <section ref={ref} className="relative overflow-hidden py-24 sm:py-32">
+    <section id="promise" ref={ref} className="relative scroll-mt-28 overflow-hidden py-24 sm:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-1/2 size-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/8 blur-[150px]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
@@ -476,13 +476,6 @@ const previewRows = [
 
 const footerColumns = [
   {
-    title: "Explore",
-    links: [
-      ["Privacy", "/privacy"],
-      ["Terms", "/terms"],
-    ],
-  },
-  {
     title: "Product",
     links: [
       ["Features", "#features"],
@@ -491,6 +484,13 @@ const footerColumns = [
       ["Start free", "/auth"],
       ["Privacy", "/privacy"],
       ["Terms", "/terms"],
+    ],
+  },
+  {
+    title: "Explore",
+    links: [
+      ["What people save", "#popular"],
+      ["The quiet promise", "#promise"],
     ],
   },
 ];
@@ -1427,8 +1427,9 @@ function Landing() {
 
       {/* ------------------------------------------------------------ marquee */}
       <section
+        id="popular"
         aria-label="Made for every kind of save"
-        className="relative border-y border-border/60 bg-card/20 py-6"
+        className="relative scroll-mt-24 border-y border-border/60 bg-card/20 py-6"
       >
         <div className="mask-fade-x flex overflow-hidden">
           <div className="flex w-max animate-marquee items-center">
@@ -1712,7 +1713,7 @@ function Landing() {
 
       {/* ------------------------------------------------------------- footer */}
       <footer className="relative border-t border-border/60 bg-card/20">
-        <div className="mx-auto max-w-6xl px-5 py-14">
+        <div className="mx-auto max-w-6xl px-5 pb-10 pt-14">
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <Link to="/" aria-label="LinkVault home">
@@ -1741,17 +1742,13 @@ function Landing() {
               ))}
             </div>
           </div>
-
-          <div className="mt-12 border-t border-border/60 pt-6">
-            <p className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground">LinkVault</p>
-          </div>
         </div>
 
         <div
           aria-hidden
-          className="pointer-events-none select-none overflow-hidden border-t border-border/40"
+          className="pointer-events-none select-none overflow-hidden border-t border-border/40 pb-8 pt-8"
         >
-          <p className="translate-y-[18%] text-center font-display text-[clamp(4rem,18vw,15rem)] font-bold leading-none tracking-[-0.05em] text-foreground/[0.035]">
+          <p className="text-center font-display text-[clamp(4rem,18vw,15rem)] font-bold leading-none tracking-[-0.05em] text-foreground/[0.035]">
             LINKVAULT
           </p>
         </div>
