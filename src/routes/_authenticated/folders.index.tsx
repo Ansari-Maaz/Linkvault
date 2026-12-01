@@ -460,8 +460,9 @@ function Page() {
     <>
       <PageHeader
         title="Folders"
-        description="Organize your vault. Pinned folders stay at the top and in the sidebar."
+        description="Organize your vault in folders."
         icon={Folder}
+        actionsClassName="hidden md:flex"
         actions={
           <div className="flex items-center gap-2">
             <ToggleGroup

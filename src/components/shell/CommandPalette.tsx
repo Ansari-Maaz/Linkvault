@@ -136,6 +136,9 @@ export function CommandPalette({
           <CommandItem onSelect={() => go("/favorites")}>
             <Star /> Favorites
           </CommandItem>
+          <CommandItem onSelect={() => go("/folders")}>
+            <Folder /> Folders
+          </CommandItem>
           <CommandItem onSelect={() => go("/pinned")}>
             <Pin /> Pinned
           </CommandItem>

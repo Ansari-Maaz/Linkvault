@@ -724,6 +724,7 @@ function ShellInner({ children }: { children: ReactNode }) {
     { to: "/dashboard", label: "Home", icon: Home, exact: true },
     { to: "/items", label: "All", icon: Layers, exact: true },
     { to: "/favorites", label: "Favorites", icon: Star },
+    { to: "/folders", label: "Folders", icon: Folder },
     { to: "/profile", label: "Profile", icon: UserRound },
   ];
 
@@ -857,7 +858,7 @@ function ShellInner({ children }: { children: ReactNode }) {
 
       {/* Mobile bottom navigation */}
       <nav
-        className="glass-strong fixed inset-x-3 bottom-3 z-30 grid grid-cols-4 rounded-2xl border border-border/70 pb-safe shadow-lift md:hidden"
+        className="glass-strong fixed inset-x-3 bottom-3 z-30 grid grid-cols-5 rounded-2xl border border-border/70 pb-safe shadow-lift md:hidden"
         aria-label="Bottom"
       >
         {bottom.map((b) => {
@@ -909,11 +910,13 @@ export function PageHeader({
   description,
   icon: Icon,
   actions,
+  actionsClassName,
 }: {
   title: string;
   description?: string;
   icon?: typeof Clock;
   actions?: ReactNode;
+  actionsClassName?: string;
 }) {
   const reduce = useReducedMotion();
   return (
@@ -968,7 +971,10 @@ export function PageHeader({
           </div>
         </div>
         {actions && (
-          <motion.div variants={rise} className="flex flex-wrap items-center gap-2">
+          <motion.div
+            variants={rise}
+            className={cn("flex flex-wrap items-center gap-2", actionsClassName)}
+          >
             {actions}
           </motion.div>
         )}
