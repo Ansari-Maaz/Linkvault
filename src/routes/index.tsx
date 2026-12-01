@@ -244,7 +244,11 @@ function Manifesto() {
   const line = useTransform(scrollYProgress, [0, 1], [0.04, 1]);
 
   return (
-    <section id="promise" ref={ref} className="relative scroll-mt-28 overflow-hidden py-24 sm:py-32">
+    <section
+      id="promise"
+      ref={ref}
+      className="relative scroll-mt-28 overflow-hidden py-24 sm:py-32"
+    >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-1/2 size-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/8 blur-[150px]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
@@ -1749,7 +1753,8 @@ function Landing() {
           className="pointer-events-none select-none overflow-hidden border-t border-border/40 pb-8 pt-8"
         >
           <p className="text-center font-display text-[clamp(4rem,18vw,15rem)] font-bold leading-none tracking-[-0.05em] text-foreground/[0.035]">
-            L<span className="inline-block w-[0.03em]" aria-hidden="true" />INKVAULT
+            L<span className="inline-block w-[0.03em]" aria-hidden="true" />
+            INKVAULT
           </p>
         </div>
       </footer>

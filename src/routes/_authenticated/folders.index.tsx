@@ -64,14 +64,19 @@ export function FolderDialog({
   const invalidate = useInvalidateVault();
   const [name, setName] = useState("");
   const [desc, setDesc] = useState("");
+  const [nameError, setNameError] = useState<string | null>(null);
   useEffect(() => {
     if (!open) return;
     setName(folder?.name ?? "");
     setDesc(folder?.description ?? "");
+    setNameError(null);
   }, [open, folder, parentId]);
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim()) return;
+    if (!name.trim()) {
+      setNameError("Give your folder a name.");
+      return;
+    }
     const row = {
       name: name.trim(),
       description: desc.trim() || null,
@@ -98,9 +103,19 @@ export function FolderDialog({
               id="fname"
               autoFocus
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (nameError) setNameError(null);
+              }}
+              aria-invalid={!!nameError}
+              aria-describedby={nameError ? "fname-error" : undefined}
               className="h-11"
             />
+            {nameError && (
+              <p id="fname-error" role="alert" className="text-xs text-destructive">
+                {nameError}
+              </p>
+            )}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="fdesc">Description</Label>
@@ -355,11 +370,11 @@ function Page() {
 
         <div className="mt-4 flex flex-wrap items-center gap-1.5">
           <span className="rounded-full border border-border/60 bg-background/50 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-            {count(f.id)} items
+            {count(f.id)} {count(f.id) === 1 ? "item" : "items"}
           </span>
           {kidCount > 0 && (
             <span className="rounded-full border border-border/60 bg-background/50 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-              {kidCount} subfolders
+              {kidCount} {kidCount === 1 ? "subfolder" : "subfolders"}
             </span>
           )}
           {depth > 0 && (

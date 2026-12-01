@@ -60,7 +60,8 @@ async function deleteUserStorage(
     const { error } = await supabaseAdmin.storage
       .from(bucket)
       .remove(paths.slice(offset, offset + STORAGE_DELETE_BATCH_SIZE));
-    if (error) throw new Error("Couldn't remove all of your stored files. Nothing else was deleted.");
+    if (error)
+      throw new Error("Couldn't remove all of your stored files. Nothing else was deleted.");
   }
 }
 

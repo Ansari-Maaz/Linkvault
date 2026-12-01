@@ -718,7 +718,7 @@ function ItemForm({
           <div className="space-y-1.5">
             <Label>Folder</Label>
             <Select value={form.folder_id} onValueChange={(v) => set("folder_id", v)}>
-              <SelectTrigger className="h-11">
+              <SelectTrigger className="h-11" aria-label="Folder">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -735,7 +735,7 @@ function ItemForm({
             <div className="space-y-1.5">
               <Label>Type</Label>
               <Select value={form.kind} onValueChange={(v) => set("kind", v)}>
-                <SelectTrigger className="h-11">
+                <SelectTrigger className="h-11" aria-label="Type">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

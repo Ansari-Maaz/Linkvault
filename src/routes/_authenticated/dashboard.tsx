@@ -711,7 +711,11 @@ function Kinds() {
               className="cursor-pointer"
             >
               {rows.map((r, i) => (
-                <Cell key={r.kind} fill={colors[i % colors.length]} />
+                <Cell
+                  key={r.kind}
+                  fill={colors[i % colors.length]}
+                  aria-label={`${r.name}: ${r.value}`}
+                />
               ))}
             </Pie>
           </PieChart>

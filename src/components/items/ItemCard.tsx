@@ -400,7 +400,7 @@ export function EmptyState({
       <span className="relative mb-5 grid size-14 place-items-center rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/20 to-aurora-3/10 text-primary shadow-ember">
         {icon}
       </span>
-      <h3 className="relative font-display text-2xl font-semibold tracking-tight">{title}</h3>
+      <h2 className="relative font-display text-2xl font-semibold tracking-tight">{title}</h2>
       <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">{body}</p>
       {action && <div className="mt-6">{action}</div>}
     </motion.div>

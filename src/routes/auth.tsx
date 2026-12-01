@@ -145,7 +145,7 @@ function FloatChip({
         <Icon className="size-3.5" strokeWidth={1.75} />
       </span>
       <span>
-        <span className="block font-mono text-[8px] uppercase tracking-[0.16em] text-white/45">
+        <span className="block font-mono text-[8px] uppercase tracking-[0.16em] text-white/70">
           {label}
         </span>
         <span className="block text-[10px] font-medium">{value}</span>
@@ -178,7 +178,7 @@ function VaultPreview() {
         </div>
 
         <div className="grid min-h-[250px] grid-cols-[140px_1fr] sm:grid-cols-[160px_1fr]">
-          <aside className="border-r border-white/8 p-3">
+          <div className="border-r border-white/8 p-3">
             <div className="flex items-center gap-2 px-1.5 text-[11px] font-semibold text-white">
               <LogoMark className="size-5" /> My vault
             </div>
@@ -202,7 +202,7 @@ function VaultPreview() {
                 <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-aurora-1 to-aurora-3" />
               </div>
             </div>
-          </aside>
+          </div>
 
           <div className="p-3.5 sm:p-4">
             <div className="flex items-center justify-between">

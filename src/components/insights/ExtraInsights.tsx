@@ -300,7 +300,11 @@ export function ContentMix({ items, index }: { items: StatItem[]; index: number 
                 paddingAngle={2}
               >
                 {data.map((d, k) => (
-                  <Cell key={d.name} fill={colors[k % colors.length]} />
+                  <Cell
+                    key={d.name}
+                    fill={colors[k % colors.length]}
+                    aria-label={`${d.name}: ${d.value}`}
+                  />
                 ))}
               </Pie>
               <Tooltip contentStyle={tooltipStyle} />
