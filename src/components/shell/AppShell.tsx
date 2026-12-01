@@ -630,7 +630,7 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
             aria-hidden
           />
           <motion.aside
-            className="absolute inset-y-3 left-3 flex w-[86vw] max-w-[330px] flex-col overflow-hidden rounded-[26px] border border-border/70 bg-sidebar/95 shadow-lift backdrop-blur-2xl"
+            className="absolute inset-y-3 left-3 flex w-[72vw] min-w-[220px] max-w-[300px] flex-col overflow-hidden rounded-[26px] border border-border/70 bg-sidebar/95 shadow-lift backdrop-blur-2xl"
             initial={reduce ? false : { x: "-110%" }}
             animate={{ x: 0 }}
             exit={{ x: "-110%" }}
