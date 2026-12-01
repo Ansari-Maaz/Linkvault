@@ -1743,9 +1743,7 @@ function Landing() {
           </div>
 
           <div className="mt-12 border-t border-border/60 pt-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              &copy; {new Date().getFullYear()} LinkVault
-            </p>
+            <p className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground">LinkVault</p>
           </div>
         </div>
 
