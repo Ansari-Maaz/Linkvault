@@ -22,7 +22,6 @@ import {
   ArrowUpRight,
   Bookmark,
   Check,
-  ChevronDown,
   Command,
   Copy,
   Folder,
@@ -477,20 +476,21 @@ const previewRows = [
 
 const footerColumns = [
   {
+    title: "Explore",
+    links: [
+      ["Privacy", "/privacy"],
+      ["Terms", "/terms"],
+    ],
+  },
+  {
     title: "Product",
     links: [
       ["Features", "#features"],
       ["How it works", "#how"],
       ["Sign in", "/auth"],
       ["Start free", "/auth"],
-    ],
-  },
-  {
-    title: "Explore",
-    links: [
       ["Privacy", "/privacy"],
       ["Terms", "/terms"],
-      ["Back to top", "#top"],
     ],
   },
 ];
@@ -1713,7 +1713,7 @@ function Landing() {
       {/* ------------------------------------------------------------- footer */}
       <footer className="relative border-t border-border/60 bg-card/20">
         <div className="mx-auto max-w-6xl px-5 py-14">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <Link to="/" aria-label="LinkVault home">
                 <Logo />
@@ -1724,40 +1724,28 @@ function Landing() {
               </p>
             </div>
 
-            {footerColumns.map((column) => (
-              <div key={column.title}>
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground">
-                  {column.title}
-                </p>
-                <ul className="mt-4 space-y-2.5">
-                  {column.links.map(([label, href]) => (
-                    <li key={label}>
-                      <FooterNavLink href={href} label={label} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <div className="grid grid-cols-2 gap-6 sm:gap-10">
+              {footerColumns.map((column) => (
+                <div key={column.title} className="min-w-0">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground">
+                    {column.title}
+                  </p>
+                  <ul className="mt-4 space-y-2.5">
+                    {column.links.map(([label, href]) => (
+                      <li key={label}>
+                        <FooterNavLink href={href} label={label} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border/60 pt-6 sm:flex-row">
+          <div className="mt-12 border-t border-border/60 pt-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              &copy; {new Date().getFullYear()} LinkVault · made with light
+              &copy; {new Date().getFullYear()} LinkVault
             </p>
-            <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              <Link to="/privacy" className="transition-colors hover:text-foreground">
-                Privacy
-              </Link>
-              <Link to="/terms" className="transition-colors hover:text-foreground">
-                Terms
-              </Link>
-              <a
-                href="#top"
-                className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
-              >
-                Back to top <ChevronDown className="size-3 rotate-180" />
-              </a>
-            </div>
           </div>
         </div>
 

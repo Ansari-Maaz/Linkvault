@@ -75,10 +75,11 @@ export function ProfileShareDialog({
       setBusy(true);
       setError("");
       const next = newShareToken();
+      // Upsert, not update: a brand-new account may not have a profiles row yet.
+      // Updating zero rows would silently fall back to the deprecated snapshot.
       const { data: updated, error: updateError } = await supabase
         .from("profiles")
-        .update({ share_token: next })
-        .eq("id", profile.id)
+        .upsert({ id: profile.id, share_token: next }, { onConflict: "id" })
         .select("id")
         .maybeSingle();
 
@@ -132,9 +133,33 @@ export function ProfileShareDialog({
       return;
     }
     if (snapshotToken) {
-      setToken(snapshotToken);
-      setMode("snapshot");
+      // Migrate old snapshot links onto profiles.share_token. The token stays
+      // the same, so an already-shared URL keeps working, and the reserved
+      // snapshot folder can be removed.
       void (async () => {
+        const { data: migrated, error: migrateError } = await supabase
+          .from("profiles")
+          .upsert({ id: profile.id, share_token: snapshotToken }, { onConflict: "id" })
+          .select("id")
+          .maybeSingle();
+
+        if (!migrateError && migrated) {
+          setToken(snapshotToken);
+          setMode("db");
+          qc.setQueryData<Profile>(profileQuery(user!).queryKey, (old) =>
+            old ? { ...old, share_token: snapshotToken } : old,
+          );
+          try {
+            await deleteProfileSnapshot(profile.id);
+            await qc.invalidateQueries({ queryKey: ["folders"] });
+          } catch {
+            /* The hidden folder is filtered out; leaving it is harmless. */
+          }
+          return;
+        }
+
+        setToken(snapshotToken);
+        setMode("snapshot");
         try {
           const refreshed = await refreshProfileSnapshot(profile, snapshotToken);
           if (!refreshed) await saveProfileSnapshot(profile, snapshotToken);
