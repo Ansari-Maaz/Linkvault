@@ -830,7 +830,7 @@ function AuthPage() {
             <ThemeSwitch />
             <Link
               to="/"
-              className="group inline-flex items-center gap-1.5 rounded-full border border-border/60 px-3 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+              className="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-border/60 px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
             >
               Back to home
               <ArrowRight className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -1134,7 +1134,7 @@ function AuthPage() {
               </p>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-2">
+            <div className="mt-5 grid grid-cols-1 gap-2 xl:grid-cols-2">
               {[
                 { icon: Bookmark, label: "Everything saved" },
                 { icon: ClockIcon, label: "Ready when you are" },
