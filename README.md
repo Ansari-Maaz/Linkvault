@@ -31,7 +31,7 @@ It is built as a TanStack Start application with Supabase handling authenticatio
 - **Share what matters** — create public, read-only folder links, including nested folders and their contents. Share a complete profile with every folder and link in one place.
 - **Useful at a glance** — an insights dashboard shows how the vault is growing and what it contains.
 - **Bring your library with you** — import browser bookmarks or a LinkVault JSON/CSV export, with folders, tags, and dates preserved.
-- **Save from anywhere** — a Manifest V3 browser extension for one-click saving, right-click actions, and a keyboard shortcut.
+- **Save from anywhere** — a Manifest V3 browser extension for quick saving, right-click actions, and a keyboard shortcut.
 - **Make it yours** — ten curated palettes, light and dark mode, and a responsive layout that works on desktop and mobile.
 - **Private by default** — Supabase Auth and row-level security keep each vault isolated. Share links are tokenized and can be revoked.
 
@@ -233,8 +233,8 @@ Open **Settings → Import** and choose a file, or drag it onto the drop zone. T
 ## Browser extension
 
 `extension/` contains **LinkVault Quick Save**, a Manifest V3 extension for Chromium browsers. It
-saves the current page, a right-clicked link, or the active tab via `Alt` + `Shift` + `L`. The page
-opens in LinkVault with its title and URL already filled in; the extension never stores your
+sends the current page, a right-clicked link, or the active tab (via `Alt` + `Shift` + `L`) to
+LinkVault's save form, with the title and URL already filled in. The extension never stores your
 session or vault contents.
 
 1. Open `chrome://extensions` and enable **Developer mode**.
