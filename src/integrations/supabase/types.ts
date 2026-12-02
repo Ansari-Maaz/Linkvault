@@ -145,8 +145,6 @@ export type Database = {
           pin_order: number;
           published_at: string | null;
           reading_status: string;
-          suggested_tags: string[];
-          summary: string | null;
           site_name: string | null;
           sort_order: number;
           title: string;
@@ -176,8 +174,6 @@ export type Database = {
           pin_order?: number;
           published_at?: string | null;
           reading_status?: string;
-          suggested_tags?: string[];
-          summary?: string | null;
           site_name?: string | null;
           sort_order?: number;
           title: string;
@@ -207,8 +203,6 @@ export type Database = {
           pin_order?: number;
           published_at?: string | null;
           reading_status?: string;
-          suggested_tags?: string[];
-          summary?: string | null;
           site_name?: string | null;
           sort_order?: number;
           title?: string;

@@ -8,17 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  AlertTriangle,
-  FileUp,
-  ImageOff,
-  Link2,
-  Loader2,
-  Sparkles,
-  Trash2,
-  Upload,
-  X,
-} from "lucide-react";
+import { AlertTriangle, FileUp, ImageOff, Link2, Loader2, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -49,7 +39,6 @@ import {
   type AutoMetadataField,
   type MetadataFieldValues,
 } from "@/lib/metadata-fields";
-import { summarizeItem } from "@/lib/ai.functions";
 import { detectKind, domainOf, normalizeUrl, parseHttpUrl } from "@/lib/url";
 import {
   findDuplicate,
@@ -223,7 +212,6 @@ function ItemForm({
   const { data: folders } = useFolders();
   const invalidate = useInvalidateVault();
   const getMeta = useServerFn(fetchMetadata);
-  const summarize = useServerFn(summarizeItem);
   const isMobile = useIsMobile();
   const lastUrl = useRef(editing?.url ?? "");
   const request = useRef(0);
@@ -416,26 +404,7 @@ function ItemForm({
       const id = editing?.id ?? data!.id;
       await logActivity(id, editing ? "edited" : "added");
       await setItemTags(id!, form.tags.split(","));
-      // New pages and notes get an AI summary in the background; saving never waits on it.
-      if (!editing && mode !== "file") {
-        void summarize({
-          data: {
-            title,
-            url: mode === "url" && urlStr ? urlStr : null,
-            description: form.description.trim() || null,
-            content: mode === "note" ? form.content.slice(0, 8000) : null,
-          },
-        })
-          .then(async (r) => {
-            if (!r.ok) return;
-            await supabase
-              .from("items")
-              .update({ summary: r.summary, suggested_tags: r.tags })
-              .eq("id", id!);
-            invalidate();
-          })
-          .catch(() => {});
-      }
+
       invalidate();
       toast.success(editing ? "Saved changes" : "Saved to your vault", { description: title });
       onDone();
@@ -766,7 +735,6 @@ function ItemForm({
 
         {mode === "url" && (meta?.siteName || meta?.author || meta?.publishedAt) && (
           <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-muted-foreground">
-            <Sparkles className="hidden" />
             {meta.siteName && <span>Site: {meta.siteName}</span>}
             {meta.author && <span>Author: {meta.author}</span>}
             {meta.publishedAt && !Number.isNaN(Date.parse(meta.publishedAt)) && (

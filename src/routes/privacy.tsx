@@ -66,20 +66,14 @@ function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Service providers and AI features">
+      <LegalSection title="Service providers">
         <p>
           LinkVault relies on third-party providers to operate. Supabase provides authentication,
           database, and storage services. Vercel hosts the application and may process technical
           request information in its infrastructure. Google processes sign-in when you choose Google
           as your login provider.
         </p>
-        <p>
-          AI summaries and tag suggestions are optional. If the deployment operator enables the
-          feature and you request a summary, the saved item&apos;s title, URL, description, and
-          content are sent to the configured OpenAI-compatible AI provider. The provider and its
-          data practices depend on the deployment configuration. Do not submit sensitive content for
-          AI processing.
-        </p>
+        <p>LinkVault does not send saved vault content to third-party AI providers.</p>
         <p>LinkVault currently does not include advertising or third-party analytics trackers.</p>
       </LegalSection>
 

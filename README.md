@@ -84,9 +84,6 @@ VITE_SITE_URL=http://localhost:8080
 | `SUPABASE_PUBLISHABLE_KEY`      | Production | Server-side publishable key.                                      |
 | `VITE_SITE_URL`                 | No         | Canonical URL used when building public share links and metadata. |
 | `DATABASE_URL`                  | No         | Postgres connection string used by `drizzle-kit` for migrations.  |
-| `AI_API_KEY`                    | No         | Server-only key for AI summaries. Never prefix it with `VITE_`.   |
-| `AI_BASE_URL`                   | No         | OpenAI-compatible API base URL. Defaults to OpenAI.               |
-| `AI_MODEL`                      | No         | Chat model used for summaries and tag suggestions.                |
 
 Use the same publishable key for `VITE_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_PUBLISHABLE_KEY`. A stale server-side key rejects otherwise valid browser sessions.
 
@@ -97,7 +94,7 @@ For local UI work without a Supabase session, set `VITE_DISABLE_AUTH=true`. It i
 ### 3. Set up Supabase
 
 1. Create a project in the [Supabase dashboard](https://supabase.com/dashboard).
-2. Open the SQL Editor and run the files in `drizzle/migrations` in numeric order, starting with `0000_migration.sql` and finishing with `0009_ai_summaries.sql`.
+2. Open the SQL Editor and run the files in `drizzle/migrations` in numeric order, starting with `0000_migration.sql` and finishing with `0008_security_hardening.sql`.
    For a brand-new empty project, you can instead paste `drizzle/apply-all.sql` once. It combines those migrations in order.
    The migrations create the tables, storage buckets, policies, and public sharing functions used by the app.
 3. Enable the **Email** provider under **Authentication → Providers**. Email/password sign-up is enabled by default.
@@ -161,19 +158,7 @@ The app uses Supabase’s Google provider directly. It does not use an external 
 
 If Supabase returns `Unsupported provider: missing OAuth secret`, step 4 is incomplete: the provider is enabled, but no Google client secret has been saved. Email and password sign-in continue to work independently.
 
-### 7. Enable AI summaries (optional)
-
-AI summaries and tag suggestions work with any OpenAI-compatible chat endpoint. The key is server-side only; never prefix it with `VITE_`.
-
-```dotenv
-AI_API_KEY=your-provider-key
-AI_BASE_URL=https://api.groq.com/openai/v1
-AI_MODEL=llama-3.3-70b-versatile
-```
-
-Groq offers a free tier and is the quickest option. Gemini's OpenAI-compatible endpoint and OpenRouter's `:free` models also work. Apply `0009_ai_summaries.sql` before testing: it adds `items.summary` and `items.suggested_tags`. Restart the dev server after changing `.env`. Without `AI_API_KEY`, the summary panel reports that AI is off.
-
-### 8. Run the app
+### 7. Run the app
 
 ```bash
 npm run dev

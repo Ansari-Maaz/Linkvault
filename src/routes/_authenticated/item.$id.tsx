@@ -14,7 +14,6 @@ import {
 import { itemQuery, KIND_LABEL, useFolders, useRecordView } from "@/lib/vault";
 import { Favicon, PreviewImage } from "@/components/items/ItemVisual";
 import { ItemActions, useItemToggles, useOpenItem } from "@/components/items/ItemActions";
-import { AiPanel } from "@/components/items/AiPanel";
 import { useAddItem } from "@/components/items/AddItemProvider";
 import { Button } from "@/components/ui/button";
 import { fileExtension, formatBytes, parseVaultFile } from "@/lib/files";
@@ -126,7 +125,6 @@ function Page() {
           </div>
           <h1 className="text-2xl font-semibold leading-tight sm:text-3xl">{item.title}</h1>
           {item.description && <p className="text-muted-foreground">{item.description}</p>}
-          <AiPanel item={item} />
           {item.kind === "note" && (
             <div className="whitespace-pre-wrap leading-relaxed">{item.content}</div>
           )}

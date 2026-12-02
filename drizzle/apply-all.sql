@@ -1,5 +1,5 @@
 -- LinkVault — fresh database install
--- Generated from drizzle/migrations/0000 through 0009.
+-- Generated from drizzle/migrations/0000 through 0008.
 -- Run once in the Supabase SQL Editor on an EMPTY project.
 -- Do not run this against a database that already has these tables.
 
@@ -563,12 +563,5 @@ ALTER TABLE public.items DROP CONSTRAINT IF EXISTS items_url_scheme_check;
 ALTER TABLE public.items ADD CONSTRAINT items_url_scheme_check
   CHECK (url IS NULL OR url = '' OR url ~* '^https?://') NOT VALID;
 
--- ============================================================
--- 0009_ai_summaries.sql
--- ============================================================
--- AI summaries and suggested tags. Both are filled in by the server after save
--- when AI_API_KEY is configured; the user can accept or ignore suggestions.
-ALTER TABLE public.items ADD COLUMN IF NOT EXISTS summary text;
-ALTER TABLE public.items ADD COLUMN IF NOT EXISTS suggested_tags text[] NOT NULL DEFAULT '{}';
 
 commit;
