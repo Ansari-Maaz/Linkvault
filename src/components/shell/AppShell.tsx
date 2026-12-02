@@ -20,6 +20,7 @@ import {
   Moon,
   Pin,
   Plus,
+  Search,
   Settings,
   Star,
   Sun,
@@ -46,6 +47,7 @@ import { useProfile } from "@/lib/profile";
 import { purgeExpiredTrash } from "@/lib/trash";
 import { isDevAuthBypass } from "@/lib/dev-auth";
 import { AddItemProvider, useAddItem } from "@/components/items/AddItemProvider";
+import { CommandPalette } from "@/components/shell/CommandPalette";
 import { supabase } from "@/integrations/supabase/client";
 
 type NavItem = {
@@ -511,10 +513,12 @@ function TopBar({
   path,
   onOpenDrawer,
   onAdd,
+  onSearch,
 }: {
   path: string;
   onOpenDrawer: () => void;
   onAdd: () => void;
+  onSearch: () => void;
 }) {
   const reduce = useReducedMotion();
   const segment = path.split("/").filter(Boolean);
@@ -572,6 +576,18 @@ function TopBar({
         </motion.span>
       </div>
       <div className="flex-1 md:hidden" />
+
+      <Button
+        variant="ghost"
+        size="icon"
+        className="size-9 rounded-full"
+        onClick={onSearch}
+        aria-label="Search vault"
+        aria-keyshortcuts="Control+K Meta+K"
+        title="Search vault (Ctrl K)"
+      >
+        <Search />
+      </Button>
 
       <ThemeToggle />
 
@@ -676,6 +692,7 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
 function ShellInner({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
+  const [palette, setPalette] = useState(false);
   const { openAdd } = useAddItem();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const reduce = useReducedMotion();
@@ -683,6 +700,17 @@ function ShellInner({ children }: { children: ReactNode }) {
   const router = useRouter();
 
   useEffect(() => setCollapsed(localStorage.getItem("lv-sidebar") === "1"), []);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPalette((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const toggle = () => {
     localStorage.setItem("lv-sidebar", collapsed ? "0" : "1");
     setCollapsed(!collapsed);
@@ -832,7 +860,12 @@ function ShellInner({ children }: { children: ReactNode }) {
           <div className="absolute -left-24 top-1/4 size-[380px] rounded-full bg-aurora-1/10 blur-[120px]" />
           <div className="absolute -right-24 bottom-0 size-[340px] rounded-full bg-aurora-3/8 blur-[120px]" />
         </div>
-        <TopBar path={path} onOpenDrawer={() => setDrawer(true)} onAdd={() => openAdd()} />
+        <TopBar
+          path={path}
+          onOpenDrawer={() => setDrawer(true)}
+          onAdd={() => openAdd()}
+          onSearch={() => setPalette(true)}
+        />
         <main className="relative mx-auto w-full max-w-[1400px] flex-1 px-4 pb-28 pt-6 sm:px-6 md:pb-14 md:pt-9 lg:px-10">
           <motion.div
             key={path}
@@ -888,6 +921,7 @@ function ShellInner({ children }: { children: ReactNode }) {
         })}
       </nav>
 
+      <CommandPalette open={palette} onOpenChange={setPalette} />
       <MobileDrawer open={drawer} onClose={() => setDrawer(false)} />
     </div>
   );

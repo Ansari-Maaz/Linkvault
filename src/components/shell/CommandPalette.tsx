@@ -25,7 +25,6 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-  CommandSeparator,
 } from "@/components/ui/command";
 import { itemsQuery, useFolders } from "@/lib/vault";
 import { useAddItem } from "@/components/items/AddItemProvider";
@@ -76,6 +75,7 @@ export function CommandPalette({
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
       <CommandInput
+        aria-label="Search your vault or run a command"
         placeholder="Search your vault or type a command…"
         value={q}
         onValueChange={setQ}
@@ -125,7 +125,6 @@ export function CommandPalette({
             <FolderPlus /> Create folder
           </CommandItem>
         </CommandGroup>
-        <CommandSeparator />
         <CommandGroup heading="Go to">
           <CommandItem onSelect={() => go("/")}>
             <Home /> Dashboard
