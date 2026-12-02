@@ -27,6 +27,7 @@ import {
   Settings,
   Sun,
   Trash2,
+  Upload,
 } from "lucide-react";
 import { PageHeader } from "@/components/shell/AppShell";
 import { useTheme } from "@/hooks/use-theme";
@@ -51,14 +52,15 @@ import { useViewMode } from "@/components/items/ItemsView";
 import { deleteMyAccount } from "@/lib/account.functions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ImportDialog } from "@/components/settings/ImportDialog";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
       { title: "Settings — LinkVault" },
-      { name: "description", content: "Appearance, export and data settings." },
+      { name: "description", content: "Appearance, import, export and data settings." },
       { property: "og:title", content: "Settings — LinkVault" },
-      { property: "og:description", content: "Appearance, export and data settings." },
+      { property: "og:description", content: "Appearance, import, export and data settings." },
     ],
   }),
   component: Page,
@@ -177,6 +179,7 @@ function Page() {
   const invalidate = useInvalidateVault();
   const [view, setView] = useViewMode();
   const [exportingPdf, setExportingPdf] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const [deleteAccountOpen, setDeleteAccountOpen] = useState(false);
   const [deleteAccountConfirmation, setDeleteAccountConfirmation] = useState("");
   const [deletingAccount, setDeletingAccount] = useState(false);
@@ -404,6 +407,21 @@ function Page() {
             })}
           </div>
         </Section>
+        <Section title="Import" kicker="Bring it with you">
+          <p className="mb-4 max-w-xl text-sm leading-6 text-muted-foreground">
+            Move your bookmarks into LinkVault from Chrome, Edge, Firefox, Safari, or another
+            bookmark manager. You can review everything before it is saved.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="outline" onClick={() => setImportOpen(true)}>
+              <Upload /> Import bookmarks
+            </Button>
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+              HTML · JSON · CSV
+            </span>
+          </div>
+        </Section>
+
         <Section title="Export" kicker="Yours to keep">
           <p className="mb-4 text-sm leading-6 text-muted-foreground">
             Download everything — no lock-in, no awkward conversations.
@@ -536,6 +554,8 @@ function Page() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <ImportDialog open={importOpen} onOpenChange={setImportOpen} />
     </>
   );
 }

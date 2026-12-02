@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LinkVault Quick Save</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">
+        <img src="icons/icon-32.png" alt="" width="24" height="24" />
+        <span>LinkVault</span>
+        <em>Quick Save</em>
+      </div>
+      <button id="settings" class="icon-button" type="button" aria-label="Extension settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+          <path
+            d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-1.9 1.9-.06-.06A1.7 1.7 0 0 0 16 18.43a1.7 1.7 0 0 0-1 .97 1.7 1.7 0 0 0-.1.55V20h-2.7v-.05A1.7 1.7 0 0 0 11 18.43a1.7 1.7 0 0 0-1.87.34l-.06.06-1.9-1.9.06-.06A1.7 1.7 0 0 0 7.57 15a1.7 1.7 0 0 0-.97-1 1.7 1.7 0 0 0-.55-.1H6v-2.7h.05A1.7 1.7 0 0 0 7.57 10a1.7 1.7 0 0 0-.34-1.87l-.06-.06 1.9-1.9.06.06A1.7 1.7 0 0 0 11 6.57a1.7 1.7 0 0 0 1-.97 1.7 1.7 0 0 0 .1-.55V5h2.7v.05A1.7 1.7 0 0 0 16 6.57a1.7 1.7 0 0 0 1.87-.34l.06-.06 1.9 1.9-.06.06A1.7 1.7 0 0 0 19.43 10c.16.4.5.75.97 1 .17.07.36.1.55.1H21v2.7h-.05a1.7 1.7 0 0 0-1.55 1.2Z"
+          />
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <p class="eyebrow">Save this page</p>
+      <div class="page">
+        <img id="favicon" class="favicon" alt="" width="28" height="28" />
+        <div class="page-copy">
+          <h1 id="title">Loading…</h1>
+          <p id="url"></p>
+        </div>
+      </div>
+
+      <button id="save" class="primary" type="button">
+        <span>Save to LinkVault</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </button>
+      <p class="hint">Opens LinkVault with this page ready to save.</p>
+
+      <div class="secondary-row">
+        <button id="import" type="button">Import bookmarks</button>
+        <span aria-hidden="true">·</span>
+        <button id="options" type="button">Settings</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer>
+      <span>Save from anywhere</span>
+      <span class="keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd></span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

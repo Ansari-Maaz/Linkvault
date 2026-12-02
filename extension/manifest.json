@@ -1,10 +1,37 @@
 {
   "manifest_version": 3,
-  "name": "LinkVault",
-  "version": "0.1.0",
-  "description": "Save the current page or a link to your LinkVault.",
-  "permissions": ["contextMenus", "activeTab"],
-  "background": { "service_worker": "background.js" },
-  "action": { "default_title": "Save to LinkVault", "default_icon": "icon.png" },
-  "icons": { "128": "icon.png" }
+  "name": "LinkVault Quick Save",
+  "short_name": "LinkVault",
+  "version": "1.0.0",
+  "description": "Send the page you're reading to LinkVault, your private library for links and notes.",
+  "permissions": ["activeTab", "contextMenus", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Save to LinkVault",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "save-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+L",
+        "mac": "Alt+Shift+L"
+      },
+      "description": "Save the current page to LinkVault"
+    }
+  }
 }

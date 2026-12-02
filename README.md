@@ -30,6 +30,8 @@ It is built as a TanStack Start application with Supabase handling authenticatio
 - **Find anything fast** — search across titles, descriptions, URLs, and note content, with filters, multiple sort modes, and a command palette.
 - **Share what matters** — create public, read-only folder links, including nested folders and their contents. Share a complete profile with every folder and link in one place.
 - **Useful at a glance** — an insights dashboard shows how the vault is growing and what it contains.
+- **Bring your library with you** — import browser bookmarks or a LinkVault JSON/CSV export, with folders, tags, and dates preserved.
+- **Save from anywhere** — a Manifest V3 browser extension for one-click saving, right-click actions, and a keyboard shortcut.
 - **Make it yours** — ten curated palettes, light and dark mode, and a responsive layout that works on desktop and mobile.
 - **Private by default** — Supabase Auth and row-level security keep each vault isolated. Share links are tokenized and can be revoked.
 
@@ -207,7 +209,8 @@ src/
     welcome.tsx          Landing page
   server.ts              TanStack Start server entry
 drizzle/migrations/      SQL schema, policies, and sharing functions
-public/                  Icons, manifest, and social preview image
+public/ Icons, manifest, and social preview image
+extension/ Manifest V3 browser extension (load unpacked)
 ```
 
 ## Sharing
@@ -216,6 +219,29 @@ public/                  Icons, manifest, and social preview image
 - **Profile links** use `/u/:handle/:token` and show the owner's complete public vault: folders, grouped links, and unsorted items.
 - Share pages are read-only, work without an account, and can be revoked from the share dialog.
 - Public reads go through scoped Postgres functions or tokenized share records; visitors cannot browse the underlying vault.
+
+## Importing
+
+The importer accepts browser bookmark HTML exported by Chrome, Edge, Firefox, or Safari, plus
+LinkVault JSON and CSV exports. It preserves bookmark folders, tags, dates, descriptions, and
+favorite/pinned state where the source provides them. Before writing anything, the app previews
+what will be added and skips links that already exist in your vault.
+
+Open **Settings → Import** and choose a file, or drag it onto the drop zone. The limit is 10 MB or
+5,000 items per import.
+
+## Browser extension
+
+`extension/` contains **LinkVault Quick Save**, a Manifest V3 extension for Chromium browsers. It
+saves the current page, a right-clicked link, or the active tab via `Alt` + `Shift` + `L`. The page
+opens in LinkVault with its title and URL already filled in; the extension never stores your
+session or vault contents.
+
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Choose **Load unpacked** and select the `extension/` folder.
+3. Pin the extension and optionally set a local or self-hosted app URL in its settings.
+
+See [`extension/README.md`](extension/README.md) for permissions, development notes, and usage.
 
 ## Deployment
 
