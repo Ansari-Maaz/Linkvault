@@ -2,10 +2,10 @@
   <img src="public/og.png" alt="LinkVault — Everything worth saving, kept in one calm place" width="100%" />
 </p>
 
-<h1 align="center">LinkVault</h1>
+<h1 align="center">Link<em>Vault</em></h1>
 
 <p align="center">
-  <strong>Everything worth saving, kept in one calm place.</strong><br />
+  <strong>Everything worth saving, kept in one <em>calm</em> place.</strong><br />
   A personal library for links, articles, videos, files, and notes.
 </p>
 
@@ -81,6 +81,7 @@ LinkVault is designed to feel like a quiet, personal workspace. The interface us
 - **A useful home dashboard:** rearrange, resize, collapse, or hide widgets for overview counts, pinned items and folders, favorites, recent additions, saving activity, content types, folders, popular tags, and activity.
 - **Flexible browsing:** switch between grid, list, and compact views; filter by content type, folder, tag, date, or status; and sort by recent, oldest, title, most viewed, or your own order.
 - **A personal visual style:** choose light, dark, or system appearance and one of ten curated color palettes. Your palette selection is remembered in the browser.
+- **Typography with character:** the Lumen design pairs Bricolage Grotesque display headings with readable Geist interface text and compact Geist Mono labels.
 - **Motion with restraint:** page transitions, hover states, and small animated counts give the workspace a responsive feel, while reduced-motion preferences are respected.
 
 ## What you can save
