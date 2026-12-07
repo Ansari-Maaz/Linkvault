@@ -39,6 +39,16 @@ LinkVault pairs a warm, low-distraction workspace with quick capture. The dashbo
       <p align="center"><strong>Capture without losing context</strong><br /><sub>Add a link, organize it, or upload a file</sub></p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/dashboard-populated.jpg" alt="LinkVault dashboard populated with saved links, folders, favorites, and activity charts" width="100%" />
+      <p align="center"><strong>A vault in motion</strong><br /><sub>Saved links, pinned items, favorites, and activity at a glance</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/landing-preview.jpg" alt="LinkVault landing page with the product workspace preview" width="100%" />
+      <p align="center"><strong>Designed to feel like home</strong><br /><sub>A preview of LinkVault’s warm, focused visual style</sub></p>
+    </td>
+  </tr>
 </table>
 
 ## From discovery to retrieval
