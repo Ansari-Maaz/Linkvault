@@ -1,281 +1,207 @@
 <p align="center">
-  <img src="public/og.png" alt="LinkVault — a home for every link, file, and note" width="100%" />
+  <img src="public/og.png" alt="LinkVault — Everything worth saving, kept in one calm place" width="100%" />
 </p>
 
 <h1 align="center">LinkVault</h1>
 
 <p align="center">
-  A private, themeable vault for the links, files, and notes you want to keep.
+  <strong>Everything worth saving, kept in one calm place.</strong><br />
+  A personal library for links, articles, videos, files, and notes.
+</p>
+
+<p align="center">
+  <a href="https://linkvaultstudio.vercel.app"><strong>Open the live app ↗</strong></a>
+  &nbsp;·&nbsp; Personal knowledge vault &nbsp;·&nbsp; Web app + browser quick save
 </p>
 
 <p align="center">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" />
-  <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" />
+  <img alt="TypeScript 5" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" />
   <img alt="TanStack Start" src="https://img.shields.io/badge/TanStack-Start-FF4154" />
-  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3FCF8E?logo=supabase&logoColor=white" />
-  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white" />
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Auth%20%2B%20Postgres-3FCF8E?logo=supabase&logoColor=white" />
+  <img alt="Vercel" src="https://img.shields.io/badge/Hosted%20on-Vercel-000000?logo=vercel&logoColor=white" />
 </p>
 
-## Overview
+---
 
-LinkVault is a full-stack personal library for the internet. Save a link, article, video, repository, document, image, or file, then keep it organized with folders, tags, favorites, and pinned items. The interface is responsive, keyboard-friendly, and available in ten color palettes with light and dark modes.
+## A look inside
 
-It is built as a TanStack Start application with Supabase handling authentication, Postgres, storage, and row-level security. Public share pages are read-only and do not require an account.
+LinkVault pairs a warm, low-distraction workspace with quick capture. The dashboard brings your library into view, while the save composer keeps adding a link or file to a few simple steps.
 
-## Features
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/dashboard-empty.png" alt="LinkVault dashboard in its empty-vault state" width="100%" />
+      <p align="center"><strong>Your library at a glance</strong><br /><sub>Dashboard preview with an empty vault</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/add-to-vault.png" alt="LinkVault Add to vault composer for links and file uploads" width="100%" />
+      <p align="center"><strong>Capture without losing context</strong><br /><sub>Add a link, organize it, or upload a file</sub></p>
+    </td>
+  </tr>
+</table>
 
-- **One vault for everything** — links, articles, videos, repositories, PDFs, images, documents, notes, and uploaded files up to 20 MB.
-- **Organize without friction** — nested folders, tags, favorites, pinned items, recently viewed, trash with restore, and drag-and-drop custom ordering.
-- **Find anything fast** — search across titles, descriptions, URLs, and note content, with filters, multiple sort modes, and a command palette.
-- **Share what matters** — create public, read-only folder links, including nested folders and their contents. Share a complete profile with every folder and link in one place.
-- **Useful at a glance** — an insights dashboard shows how the vault is growing and what it contains.
-- **Bring your library with you** — import browser bookmarks or a LinkVault JSON/CSV export, with folders, tags, and dates preserved.
-- **Save from anywhere** — a Manifest V3 browser extension for quick saving, right-click actions, and a keyboard shortcut.
-- **Make it yours** — ten curated palettes, light and dark mode, and a responsive layout that works on desktop and mobile.
-- **Private by default** — Supabase Auth and row-level security keep each vault isolated. Share links are tokenized and can be revoked.
+## From discovery to retrieval
 
-## Tech stack
-
-| Layer               | Tools                                                                         |
-| ------------------- | ----------------------------------------------------------------------------- |
-| Frontend            | React 19, TypeScript, Vite 8, TanStack Start, TanStack Router, TanStack Query |
-| UI                  | Tailwind CSS 4, Radix UI, shadcn/ui, Motion, Lucide, Sonner                   |
-| Charts              | Recharts                                                                      |
-| Backend             | Supabase Auth, Postgres, Storage, Row Level Security, Postgres RPC functions  |
-| Data and migrations | SQL migrations in `drizzle/migrations`                                        |
-| Quality             | ESLint, Prettier, Vitest                                                      |
-
-## Getting started
-
-### Prerequisites
-
-- Node.js 20.19 or newer (Node 22 LTS is recommended)
-- npm
-- A Supabase project
-
-### 1. Clone and install
-
-```bash
-git clone https://github.com/Ansari-Maaz-aiapp/linkvault.git
-cd linkvault
-npm install
+```mermaid
+flowchart LR
+    A[Find something useful] --> B[Save a link, file, or note]
+    B --> C[Add folders, tags, and details]
+    C --> D[Search, filter, or browse]
+    D --> E[Open it again]
+    C --> F[Share a read-only collection]
+    C --> G[Export your library]
 ```
 
-### 2. Configure the environment
+The goal is simple: make saving quick, keep your collection organized in a way that fits you, and make useful things easy to find again.
 
-Create a `.env` file in the project root:
+---
 
-```dotenv
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+## What is LinkVault?
 
-# Server-side fallbacks used by SSR and server functions
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+LinkVault is a personal knowledge vault for the useful things you find online and the things you want to keep for yourself. Save a page, article, video, repository, document, image, PDF, or note; add folders and tags; and find it again when you need it.
 
-# Optional: canonical site URL used in share metadata and auth links
-VITE_SITE_URL=http://localhost:8080
-```
+Instead of scattering bookmarks across browser folders, chat messages, and notes, LinkVault brings them together in one searchable library. Each account has its own private vault. Sharing is optional: a user can create a read-only link for a folder or their profile, and turn that sharing link off later.
 
-| Variable                        | Required   | Purpose                                                           |
-| ------------------------------- | ---------- | ----------------------------------------------------------------- |
-| `VITE_SUPABASE_URL`             | Yes        | Supabase project URL used by the browser client.                  |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Yes        | Supabase publishable/anon key. Safe to expose in the browser.     |
-| `SUPABASE_URL`                  | Production | Server-side Supabase URL used during SSR and in server functions. |
-| `SUPABASE_PUBLISHABLE_KEY`      | Production | Server-side publishable key.                                      |
-| `VITE_SITE_URL`                 | No         | Canonical URL used when building public share links and metadata. |
-| `DATABASE_URL`                  | No         | Postgres connection string used by `drizzle-kit` for migrations.  |
+## The experience
 
-Use the same publishable key for `VITE_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_PUBLISHABLE_KEY`. A stale server-side key rejects otherwise valid browser sessions.
+LinkVault is designed to feel like a quiet, personal workspace. The interface uses generous spacing, soft layered surfaces, clear typography, and small purposeful animations so that saved material stays at the center of attention.
 
-Never put a service-role key in a `VITE_` variable. `VITE_` variables are included in the browser bundle.
+- **Responsive workspace:** a persistent desktop sidebar and compact mobile navigation keep the library close at hand on different screen sizes.
+- **A useful home dashboard:** rearrange, resize, collapse, or hide widgets for overview counts, pinned items and folders, favorites, recent additions, saving activity, content types, folders, popular tags, and activity.
+- **Flexible browsing:** switch between grid, list, and compact views; filter by content type, folder, tag, date, or status; and sort by recent, oldest, title, most viewed, or your own order.
+- **A personal visual style:** choose light, dark, or system appearance and one of ten curated color palettes. Your palette selection is remembered in the browser.
+- **Motion with restraint:** page transitions, hover states, and small animated counts give the workspace a responsive feel, while reduced-motion preferences are respected.
 
-For local UI work without a Supabase session, set `VITE_DISABLE_AUTH=true`. It is ignored in production builds. Leave it `false` (or unset) when testing the real auth flow.
+## What you can save
 
-### 3. Set up Supabase
+LinkVault keeps different kinds of material together while preserving the details that make each item useful.
 
-1. Create a project in the [Supabase dashboard](https://supabase.com/dashboard).
-2. Open the SQL Editor and run the files in `drizzle/migrations` in numeric order, starting with `0000_migration.sql` and finishing with `0008_security_hardening.sql`.
-   For a brand-new empty project, you can instead paste `drizzle/apply-all.sql` once. It combines those migrations in order.
-   The migrations create the tables, storage buckets, policies, and public sharing functions used by the app.
-3. Enable the **Email** provider under **Authentication → Providers**. Email/password sign-up is enabled by default.
-4. Copy the project URL and publishable key into `.env`.
+- **Web pages:** save a URL and LinkVault can retrieve its title, description, site name, author, image, and favicon to help identify it later.
+- **Articles, videos, repositories, PDFs, images, and documents:** content types are detected from the saved URL and can be adjusted while editing.
+- **Notes:** keep text that does not need a URL alongside the rest of your library.
+- **Uploaded files:** store files up to 20 MB and organize them like any other item.
+- **Metadata and organization:** add a description, folder, and tags; mark an item as a favorite or pin it for quick access.
+- **Duplicate awareness:** LinkVault checks normalized URLs to help prevent saving the same active link twice.
 
-### 4. Configure auth URLs
+The add-item composer can be opened from the workspace controls or command palette. It supports saving a URL, adding a note, uploading a file, and editing existing items. Pasting a URL into the workspace also opens the save flow.
 
-In **Authentication → URL Configuration**, set the Site URL and allow every origin that will receive an auth callback:
+## Browse and organize
 
-```text
-Site URL: http://localhost:8080
+### All Items
 
-Redirect URLs:
-http://localhost:8080/auth
-http://localhost:8080/reset-password
-https://your-domain.com/auth
-https://your-domain.com/reset-password
-```
+The complete library, with search, filters, view modes, and sorting. Search can match titles, URLs, descriptions, and note content. Drag items to create a custom order.
 
-The app uses these flows:
+### Folders
 
-- **Email + password sign-up** — sends a confirmation email. The confirmation link returns to `/auth?verified=1`, where the account finishes signing in.
-- **Email + password sign-in** — shows a readable error and a resend-confirmation action when the email is not verified yet.
-- **Password recovery** — “Forgot password?” sends a link to `/reset-password`, where the user chooses a new password. Existing sessions on other devices are signed out afterward.
-- **Password strength** — the sign-up and reset screens show a live **Very weak / Weak / Strong** meter below the password field.
-- **Google OAuth** — optional. Enable Google under **Authentication → Providers**, create a Google OAuth 2.0 Web client, and add the Supabase callback URL (`https://<project-ref>.supabase.co/auth/v1/callback`) as an authorized redirect URI. Add the app URLs above to Supabase’s redirect allow list.
+Create folders and nested subfolders for projects, topics, or any structure that fits your work. Folders can be pinned, reordered, and shared as read-only collections.
 
-Keep **Confirm email** enabled for production. For local testing, you can disable it under the Email provider settings, or use the development bypass described above.
+### Tags
 
-### 5. Brand the auth emails
+Add multiple tags to an item and browse the library by tag. Tag pages show how many items use each label.
 
-These settings live in the Supabase dashboard, not in this repository:
+### Favorites and Pinned
 
-1. **Project Settings → General** — set the project name to **LinkVault**.
-2. **Authentication → Emails / SMTP** — set the sender name to **LinkVault** and use a sender address on a domain you control. The default Supabase mailer has limited branding and rate limits; configure custom SMTP for production.
-3. **Authentication → Email Templates** — update every template (confirmation, recovery, magic link, email change) so the heading, body, footer, and subject use **LinkVault**. Keep the real action URL variables, usually `{{ .ConfirmationURL }}` for confirmation and recovery links.
-4. If a link opens a different site than this app, check **Site URL** and **Redirect URLs** again, then check the template for a hard-coded URL. A redirect URL that is not allow-listed falls back to the Site URL.
+Keep frequently used items in Favorites, and pin important items or folders so they stay easy to reach.
 
-Use the same **LinkVault** name in the Google OAuth consent screen so users see one consistent brand.
+### Recently Viewed
 
-### 6. Set up Google sign-in
+Return to pages you opened recently. LinkVault records item views and lets you sort the library by popularity.
 
-The app uses Supabase’s Google provider directly. It does not use an external auth broker, so Supabase needs its own Google client credentials:
+### Trash
 
-1. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create an **OAuth client ID** of type **Web application**.
-2. Add authorized JavaScript origins:
+Removed items go to Trash first. They can be restored during the retention period or deleted immediately. Trash items are automatically purged after 15 days.
 
-   ```text
-   http://localhost:8080
-   https://your-domain.com
-   ```
+## Search and quick actions
 
-3. Add this authorized redirect URI (replace the project ref only if yours differs):
+The command palette brings search and common actions together. Open it with **⌘K** on macOS or **Ctrl+K** on Windows and Linux to:
 
-   ```text
-   https://kdwgigcwonjbobzjrxpj.supabase.co/auth/v1/callback
-   ```
+- Search items across the vault and jump straight to a result.
+- Open recent searches.
+- Add a link or upload a file.
+- Create a folder.
+- Navigate to the dashboard, items, favorites, folders, pinned items, tags, trash, profile, or settings.
+- Switch the light or dark theme.
 
-4. In **Supabase → Authentication → Providers → Google**, enable the provider and paste the **Client ID** and **Client Secret**. Save.
-5. Retry Google sign-in from `/auth`.
+## Dashboard and insights
 
-If Supabase returns `Unsupported provider: missing OAuth secret`, step 4 is incomplete: the provider is enabled, but no Google client secret has been saved. Email and password sign-in continue to work independently.
+The dashboard is a customizable overview of the vault. Its widgets can be rearranged and tailored to show the information that matters most, including totals, saved items, favorites, pinned items, folders, tags, and recent activity.
 
-### 7. Run the app
+The Insights page turns the library into a set of visual summaries. Explore when items were saved, which folders and content types are growing, and patterns in how the vault is organized and used.
 
-```bash
-npm run dev
-```
+## Import, export, and portability
 
-Open the Local URL printed by Vite (for this project, usually `http://localhost:8080`).
+LinkVault is designed to keep your library portable.
 
-To test on a phone over your local network:
-
-```bash
-npm run dev -- --host 0.0.0.0 --port 8080
-```
-
-Then open `http://<your-lan-ip>:8080` on the phone.
-
-## Scripts
-
-| Command              | Description                                             |
-| -------------------- | ------------------------------------------------------- |
-| `npm run dev`        | Start the Vite development server.                      |
-| `npm run build`      | Create a production build with the Nitro server output. |
-| `npm run preview`    | Preview the production build locally.                   |
-| `npm run lint`       | Run ESLint.                                             |
-| `npm run format`     | Format the repository with Prettier.                    |
-| `npm test`           | Run the Vitest suite once.                              |
-| `npm run test:watch` | Run Vitest in watch mode.                               |
-
-## Project structure
-
-```text
-src/
-  components/            Reusable UI, vault, profile, and sharing components
-  hooks/                 Theme, design, and shared UI hooks
-  integrations/supabase/ Supabase browser client, server client, and types
-  lib/                   Vault queries, sharing, files, PDF export, and server functions
-  routes/
-    index.tsx             Public landing page
-    privacy.tsx           Public privacy policy
-    terms.tsx              Public terms of service
-    _authenticated/      Dashboard, items, folders, tags, insights, profile, settings, trash
-      dashboard.tsx       Authenticated dashboard (/dashboard)
-    auth.tsx             Sign-in, sign-up, and password recovery request
-    reset-password.tsx   New-password screen for recovery links
-    shared.$token.tsx    Public folder share page
-    u.$handle.$token.tsx Public profile share page
-    welcome.tsx          Landing page
-  server.ts              TanStack Start server entry
-drizzle/migrations/      SQL schema, policies, and sharing functions
-public/ Icons, manifest, and social preview image
-extension/ Manifest V3 browser extension (load unpacked)
-```
+- **Import bookmarks:** bring in a browser bookmarks HTML export, a LinkVault JSON export, or a CSV file.
+- **Review before importing:** inspect the parsed items and duplicates before anything is written to the vault. Folder creation can be included or skipped.
+- **Skip duplicates:** existing URLs and duplicates within the import are identified before the import runs.
+- **Import limits:** files can be up to 10 MB.
+- **Export your library:** download items as JSON, CSV, Markdown, or PDF.
 
 ## Sharing
 
-- **Folder links** use `/shared/:token` and expose the selected folder plus any nested folders and their items.
-- **Profile links** use `/u/:handle/:token` and show the owner's complete public vault: folders, grouped links, and unsorted items.
-- Share pages are read-only, work without an account, and can be revoked from the share dialog.
-- Public reads go through scoped Postgres functions or tokenized share records; visitors cannot browse the underlying vault.
+Sharing is opt-in. A user can make a folder or profile available through a unique link:
 
-## Importing
+- **Folder sharing** creates a read-only page for a folder, its nested folders, and their items.
+- **Profile sharing** creates a read-only public snapshot of profile details, folders, and saved items.
+- **Revoke access** by turning sharing off; the existing link stops working.
+- **No account required for visitors:** anyone with an active link can view its shared page, but cannot edit the owner's vault.
 
-The importer accepts browser bookmark HTML exported by Chrome, Edge, Firefox, or Safari, plus
-LinkVault JSON and CSV exports. It preserves bookmark folders, tags, dates, descriptions, and
-favorite/pinned state where the source provides them. Before writing anything, the app previews
-what will be added and skips links that already exist in your vault.
+## Profile and account controls
 
-Open **Settings → Import** and choose a file, or drag it onto the drop zone. The limit is 10 MB or
-5,000 items per import.
+The profile area lets users manage how they appear in LinkVault, including a profile image and personal details. It also provides access to profile sharing, appearance controls, settings, trash, and sign out.
 
-## Browser extension
+Settings includes:
 
-`extension/` contains **LinkVault Quick Save**, a Manifest V3 extension for Chromium browsers. It
-sends the current page, a right-clicked link, or the active tab (via `Alt` + `Shift` + `L`) to
-LinkVault's save form, with the title and URL already filled in. The extension never stores your
-session or vault contents.
+- Light, dark, and system appearance, plus palette selection.
+- Default library view preferences.
+- Import and export tools.
+- Empty Trash and delete-all-data actions.
+- Permanent account deletion with a typed confirmation. This removes the account and its associated LinkVault data; signing in again with the same identity starts a new, empty vault.
 
-1. Open `chrome://extensions` and enable **Developer mode**.
-2. Choose **Load unpacked** and select the `extension/` folder.
-3. Pin the extension and optionally set a local or self-hosted app URL in its settings.
+## Save from your browser
 
-See [`extension/README.md`](extension/README.md) for permissions, development notes, and usage.
+LinkVault Quick Save is a companion Manifest V3 extension for Chromium-based browsers, including Chrome, Edge, and Brave. It can send the current page or a link into LinkVault's save composer:
 
-## Deployment
+- Save the current page from the toolbar popup.
+- Save a page or link from the right-click menu.
+- Use **Alt+Shift+L** to save the active tab.
+- Set the extension to use the hosted app or a local LinkVault address.
 
-The build selects Nitro's Vercel preset automatically on Vercel and uses the Cloudflare Workers preset otherwise.
+The extension hands the page to LinkVault when you request a save. It does not store your LinkVault session or vault contents. See [`extension/README.md`](extension/README.md) for details about the extension.
 
-```bash
-npm run build
-```
+## Privacy and security
 
-### Cloudflare Workers
+- **Private by default:** each signed-in user can access only their own vault data.
+- **Row-level security:** database policies scope user records to the authenticated account.
+- **Secure sign-in:** LinkVault supports email and password, email confirmation, password recovery, and Google sign-in.
+- **Optional public sharing:** only folders and profiles deliberately shared by their owner are available by link. Share links can be revoked.
+- **No browser-extension credential storage:** Quick Save does not keep passwords, access tokens, or vault contents.
+- **Account deletion:** users can permanently remove their LinkVault account and associated data from Settings.
 
-The default build creates a Cloudflare Worker in `.output/`. Set `VITE_SITE_URL` to the production URL when building, then deploy the generated Wrangler config.
+## Interface map
 
-### Vercel
+| Area | What it is for |
+| --- | --- |
+| **Dashboard** | A personalized overview with movable widgets and recent vault activity. |
+| **All Items** | Search, filter, sort, and browse the full library. |
+| **Favorites** | Items marked as favorites. |
+| **Pinned** | Items kept at the top of your attention. |
+| **Recently Viewed** | Items opened recently. |
+| **Folders** | Nested collections for organizing and optionally sharing items. |
+| **Tags** | Browse and manage labels across the library. |
+| **Insights** | Charts and summaries about saved content and organization. |
+| **Trash** | Restore recently deleted items or remove them permanently. |
+| **Profile** | Edit personal details and manage profile sharing and account controls. |
+| **Settings** | Personalize the workspace, import or export data, and manage deletion. |
 
-Import the GitHub repository in Vercel and use `npm run build` as the build command. Vercel sets `VERCEL`, which makes Nitro generate its Vercel output automatically. Configure these environment variables for the Vercel deployment:
+## Built with
 
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_PUBLISHABLE_KEY`
-- `SUPABASE_URL`
-- `SUPABASE_PUBLISHABLE_KEY`
-- `VITE_SITE_URL` — set this to the Vercel production URL
+LinkVault is a full-stack web application built with **React**, **TypeScript**, **Vite**, and **TanStack Start**. The workspace uses **Tailwind CSS**, Radix-based UI components, Motion, Lucide icons, Recharts, and TanStack Query. **Supabase** provides authentication, Postgres, object storage, and row-level security. The production website is hosted on **Vercel**.
 
-Add the Vercel production URL with `/auth` and `/reset-password` to Supabase's Auth redirect allow list, and add the origin to the Google OAuth client's authorized JavaScript origins.
+---
 
-The development auth bypass is gated behind `import.meta.env.DEV`, so it cannot be enabled in a production bundle.
-
-## Security notes
-
-- `.env` is ignored by Git. Keep it that way.
-- Use only the Supabase publishable/anon key in browser code. Service-role keys belong on the server and must never be committed.
-- Public share tokens are unguessable; revoke a share if a link is exposed unintentionally.
-- If a key was ever committed to this repository, rotate it in Supabase. Removing Git history does not invalidate a key that has already been exposed.
-
-## License
-
-No open-source license has been added yet. Add a license before distributing the project publicly.
+<p align="center">
+  <em>Save what matters. Find it when it matters.</em>
+</p>
