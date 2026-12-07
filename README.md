@@ -45,8 +45,8 @@ LinkVault pairs a warm, low-distraction workspace with quick capture. The dashbo
       <p align="center"><strong>A vault in motion</strong><br /><sub>Saved links, pinned items, favorites, and activity at a glance</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/images/landing-preview.jpg" alt="LinkVault landing page with the product workspace preview" width="100%" />
-      <p align="center"><strong>Designed to feel like home</strong><br /><sub>A preview of LinkVault’s warm, focused visual style</sub></p>
+      <img src="docs/images/palette-visual.png" alt="LinkVault logo shown in violet and Ember color palettes" width="100%" />
+      <p align="center"><strong>Make the vault feel like yours</strong><br /><sub>Violet and Ember brand colorways</sub></p>
     </td>
   </tr>
 </table>
